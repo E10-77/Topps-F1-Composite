@@ -294,4 +294,1582 @@
 
   .pyramid-layout { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
   .pyr-row { display: grid; grid-template-columns: 1.45fr 82px 82px 68px 82px; gap: 6px; align-items: center; height: 40px; padding: 0 7px; border-radius: 6px; border-bottom: 1px solid var(--border); font-size: 11.5px; cursor: pointer; font-variant-numeric: tabular-nums; }
-  .pyr-row:hover, .pyr-row.active { background: var(--surface-2); outline: 1p
+  .pyr-row:hover, .pyr-row.active { background: var(--surface-2); outline: 1px solid var(--border-strong); }
+  .pyr-row.t05 { background: var(--gold-soft); }
+  .pyr-detail-box { margin-top: 12px; padding: 13px 15px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12.5px; }
+
+  .h-bar-row { display: grid; grid-template-columns: 235px 1fr 72px; align-items: center; gap: 9px; padding: 5px 3px; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .h-bar-row:last-child { border-bottom: none; }
+  .h-bar-track { position: relative; height: 16px; background: var(--surface-2); border-radius: 4px; }
+  .h-bar-fill { height: 100%; border-radius: 4px; min-width: 3px; }
+
+  .pack-slots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .slot-chip { flex: 1 1 120px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
+  .slot-chip .slot-count { font-size: 17px; font-weight: 800; }
+  .slot-chip .slot-name { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+  .sim-presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .preset-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .preset-btn:hover { border-color: var(--hobby); color: var(--hobby); }
+  .sim-controls, .sim-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  .sim-field, .sim-kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 11px 13px; }
+  .sim-field label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 7px; }
+  .sim-field label strong { color: var(--text); }
+  .sim-field input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .sim-field input[type="number"] { width: 100%; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 14px; font-weight: 700; }
+  .sim-kpi .sk-lbl { font-size: 11px; color: var(--text-muted); }
+  .sim-kpi .sk-val { font-size: 20px; font-weight: 800; margin-top: 2px; }
+
+  .heat-cell { text-align: center; font-weight: 700; font-size: 11.5px; }
+  .grail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+  .grail-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 12px; }
+  .grail-card.composite { border-color: var(--gold); background: var(--gold-soft); }
+  .grail-code { font-size: 17px; font-weight: 800; }
+
+  .strat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .strat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+  .strat-num { display: inline-flex; width: 26px; height: 26px; border-radius: 7px; align-items: center; justify-content: center; background: var(--accent); color: #fff; font-weight: 800; font-size: 12.5px; margin-bottom: 8px; }
+  .strat-card h3 { font-size: 15px; margin-bottom: 5px; }
+  .strat-card p { font-size: 13px; color: var(--text-muted); }
+
+  /* LIGHTBOX */
+  .lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(6,8,12,0.92); display: none; align-items: center; justify-content: center; padding: 18px; }
+  .lightbox.open { display: flex; }
+  .lightbox-inner { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; max-width: 800px; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; position: relative; max-height: 92vh; overflow-y: auto; }
+  .lightbox-close { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 18px; cursor: pointer; }
+  .lightbox-img-wrap { display: flex; align-items: center; justify-content: center; background: var(--bg-alt); border-radius: 9px; padding: 12px; min-height: 260px; }
+  .lightbox-img-wrap img { max-width: 100%; max-height: 420px; object-fit: contain; border-radius: 5px; }
+  .lightbox-info { display: flex; flex-direction: column; justify-content: center; gap: 9px; padding-right: 12px; }
+  .lightbox-kv { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; font-size: 12.5px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .lightbox-kv span:nth-child(odd) { color: var(--text-muted); }
+  .lightbox-kv span:nth-child(even) { text-align: right; font-weight: 600; }
+
+  footer { padding: 30px 0 42px; font-size: 12px; color: var(--text-dim); text-align: center; }
+
+  @media (max-width: 960px) {
+    .hero-grid, .two-col, .pyramid-layout, .lightbox-inner, .cl-cards-grid { grid-template-columns: 1fr; }
+    .kpi-grid, .sim-controls, .sim-summary, .cl-cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .three-col, .grail-grid, .strat-grid { grid-template-columns: 1fr; }
+    .cl-toolbar { grid-template-columns: 1fr 1fr; }
+    .donut-flex { grid-template-columns: 1fr; justify-items: center; }
+    .legend-list { width: 100%; }
+  }
+  @media (max-width: 640px) {
+    .kpi-grid, .sim-controls, .sim-summary, .cl-toolbar { grid-template-columns: 1fr; }
+    .cl-subset-head { grid-template-columns: 20px 1fr; }
+    .cl-sub-prog, .cl-sub-btns { grid-column: 2 / -1; justify-content: flex-start; }
+    .cl-card-row { grid-template-columns: 24px 60px 1fr; }
+    .cl-note-wrap { grid-column: 2 / -1; }
+    .bar-stack-row, .h-bar-row { grid-template-columns: 1fr 62px; }
+    .bar-stack-label, .h-bar-row > div:first-child { grid-column: 1 / -1; }
+    .pyr-row { grid-template-columns: 1.5fr 68px 64px; height: auto; padding: 7px; }
+    .pyr-hide-sm, .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="jsErrorBox"></div>
+<noscript>
+  <div style="background:#b45309;color:#fff;padding:12px 18px;font-size:13px;text-align:center;">
+    JavaScript est désactivé dans cette visionneuse. Ouvrez ce fichier directement dans Chrome, Firefox, Edge ou Safari pour afficher la checklist interactive, les tableaux et les graphiques.
+  </div>
+</noscript>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="#top" class="brand"><span class="brand-badge">F1 2026</span><span>Topps Composite</span></a>
+    <div class="nav-links">
+      <a href="#formats">Formats</a>
+      <a href="#production">Production</a>
+      <a href="#pyramide">Pyramide</a>
+      <a href="#galerie">Galerie (21)</a>
+      <a href="#checklist" class="nav-cl">&#10003; Checklist (<span id="navClCount">0</span>/862)</a>
+      <a href="#base">Base</a>
+      <a href="#inserts">Inserts &amp; Grail</a>
+      <a href="#hits">Autos &amp; 1/1</a>
+      <a href="#simulateur">Simulateur</a>
+      <a href="#benchmark">Comparatif</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">Clair</button>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Sortie officielle · 29 décembre 2026 · 862 cartes · 32 sous-sets</span>
+        <h1>2026 Topps Composite Formula 1 : Raretés, Cotes, Tirages &amp; Checklist</h1>
+        <p class="hero-lead">
+          Premier set multi-marques de Topps en Formule 1 réunissant <strong>7 marques emblématiques</strong>
+          (<em>Paddock Pass, Chrome Black, Allen &amp; Ginter, Cosmic Chrome, Midnight, Heritage / World on Wheels</em> et <em>Resurgence</em>)
+          plus <em>Gilded Collection</em>. Rétro-analyse des <strong>206 lignes de cotes officielles</strong>
+          (~<strong>11,68 M de cartes imprimées</strong>), galerie illustrée et <strong>checklist interactive des 862 cartes</strong> avec sauvegarde automatique.
+        </p>
+        <div class="pill-row">
+          <span class="pill">22 pilotes 2026 (RC Arvid Lindblad)</span>
+          <span class="pill">11 Team Principals &amp; ~30 Légendes</span>
+          <span class="pill">0 autographe garanti / boîte</span>
+          <span class="pill">Sauvegarde automatique locale</span>
+        </div>
+        <div class="hero-cta-row">
+          <a href="#checklist" class="btn-primary">&#10003; Cocher ma Checklist (<span id="heroClCount">0</span> / 862)</a>
+          <a href="#galerie" class="btn-secondary">Galerie des 21 photos</a>
+          <a href="#simulateur" class="btn-secondary">Simulateur Poisson</a>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <div class="hero-fan" id="heroFan"></div>
+        <div class="hero-box-cap">
+          <span><strong>Hobby Box</strong> (<span class="mono">FGC007512-DB</span>) : 12 × 8 cartes (96)</span>
+          <span><strong>Value Box</strong> (<span class="mono">FGC007513-DB</span>) : 8 × 5 cartes (40)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card" style="--kpi-accent:var(--accent)">
+        <div class="kpi-label">Tirage mondial estimé</div>
+        <div class="kpi-val">~11,68 M</div>
+        <div class="kpi-sub">4,02 M Hobby (34,4 %) · 7,66 M Value (65,6 %) · borne haute 11,74 M</div>
+      </div>
+      <div class="kpi-card" style="--kpi-accent:var(--hobby)">
+        <div class="kpi-label">Hobby Boxes estimées</div>
+        <div class="kpi-val">~41 831</div>
+        <div class="kpi-sub">~3 486 caisses (cluster Hits : 42 469 bx / 3 539 cs)</div>
+      </div>
+      <div class="kpi-card" style="--kpi-accent:var(--value)">
+        <div class="kpi-label">Value Boxes modélisées</div>
+        <div class="kpi-val">191 560</div>
+        <div class="kpi-sub">1 532 480 paquets · 4 789 caisses exactes de 40 boîtes</div>
+      </div>
+      <div class="kpi-card" style="--kpi-accent:var(--gold)">
+        <div class="kpi-label">Cartes 1/1 en paquets</div>
+        <div class="kpi-val">625 – 627</div>
+        <div class="kpi-sub">Sur 667 checklist max (déficit de 40 à 42 cartes)</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- FORMATS -->
+  <section id="formats" class="block">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">Vue d'ensemble</span>
+        <h2>Hobby Box vs Value Box (Blaster)</h2>
+        <p>La Value Box concentre 82,1 % des boîtes produites, mais la Hobby Box capte 64,7 % des cartes numérotées, 78,8 % des 1/1, 81,0 % des Case Hits, 94,8 % des autographes et 99,9 % des reliques.</p>
+      </div>
+      <div class="callout">
+        <strong>Alerte fiches tierces :</strong> certains sites affichent par erreur « 20 paquets × 8 cartes » pour la Hobby Box ou « 5 paquets × 8 cartes » pour la Value Box. Les fiches officielles Topps/Fanatics confirment <strong>12 paquets × 8 cartes (96 cartes)</strong> en Hobby et <strong>8 paquets × 5 cartes (40 cartes)</strong> en Value.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Caractéristique</th><th>Hobby Box (<span class="mono">FGC007512-DB</span>)</th><th>Value Box (<span class="mono">FGC007513/15-DB</span>)</th><th>Écart / Total</th></tr></thead>
+          <tbody id="formatCompareBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTION -->
+  <section id="production" class="block">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">Section 01 · Modélisation forensique</span>
+        <h2>Volumes de production, clusters &amp; anatomie d'un paquet</h2>
+        <p>Calcul par <strong>P = N × S × O</strong> sur les lignes exclusives, recoupé par les 150 cartes exactes de <em>The Grail</em> et la conservation exacte des emplacements par paquet.</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title">Composition des ~11,68 M de cartes imprimées</div>
+          <div class="panel-sub">Base papier + chrome = 76,7 % du volume mondial ; hits rares = 0,35 %.</div>
+          <div class="donut-flex"><div id="prodDonutSvg"></div><div class="legend-list" id="prodDonutLegend"></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Asymétrie Hobby Box vs Value Box (%)</div>
+          <div class="panel-sub">Concentration des cartes rares dans le format Hobby.</div>
+          <div style="display:flex;gap:14px;font-size:12px;margin-bottom:10px;color:var(--text-muted);">
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="swatch" style="background:var(--hobby)"></span>Hobby</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="swatch" style="background:var(--value)"></span>Value</span>
+          </div>
+          <div id="asymmetryBars"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title">Paquet Hobby moyen (8 cartes)</div>
+          <div class="panel-sub">Somme des 206 lignes : 7,1124 c./paquet → résidu exact 0,8876 Paddock Pass Papier.</div>
+          <div class="pack-slots">
+            <div class="slot-chip"><div class="slot-count" style="color:var(--hobby)">3</div><div class="slot-name">Base Chrome (PP Chrome, Resurgence, Cosmic)</div></div>
+            <div class="slot-chip"><div class="slot-count">~2,89</div><div class="slot-name">Base Papier (A&amp;G, WoW, PP Papier)</div></div>
+            <div class="slot-chip"><div class="slot-count" style="color:var(--cyan)">~1,08</div><div class="slot-name">Insert standard ou parallèle</div></div>
+            <div class="slot-chip"><div class="slot-count" style="color:var(--gold)">~1,03</div><div class="slot-name">Chrome Black (1:6), Midnight (1:6), Parallèle ou Hit</div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Paquet Value moyen (5 cartes)</div>
+          <div class="panel-sub">Somme des lignes : 4,0862 c./paquet → résidu exact 0,9138 Paddock Pass Papier (~36 921 ex./carte).</div>
+          <div class="pack-slots">
+            <div class="slot-chip"><div class="slot-count">~2,91</div><div class="slot-name">Base Papier (A&amp;G, WoW, PP Papier)</div></div>
+            <div class="slot-chip"><div class="slot-count" style="color:var(--hobby)">1,00</div><div class="slot-name">Base Chrome (50 % Cosmic, 25 % PP, 25 % Resurgence)</div></div>
+            <div class="slot-chip"><div class="slot-count" style="color:var(--cyan)">~0,76</div><div class="slot-name">Insert (6,11 inserts / boîte)</div></div>
+            <div class="slot-chip"><div class="slot-count" style="color:var(--value)">~0,33</div><div class="slot-name">Parallèle (Static/Shock exclusifs ; quasi 0 Auto/Relique)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Lignes d'ancrage : les deux clusters Hobby (+1,50 %) et la constante Value</div>
+        <div class="table-wrap" style="margin-bottom:0">
+          <table>
+            <thead><tr><th>Ligne d'ancrage</th><th class="center">N</th><th class="center">S</th><th class="center">Cote</th><th class="num">Paquets</th><th class="num">Boîtes</th><th>Interprétation</th></tr></thead>
+            <tbody id="anchorTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PYRAMID -->
+  <section id="pyramide" class="block">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">Section 02 · Hiérarchie globale</span>
+        <h2>Pyramide intégrale des raretés en 10 strates (T01 → T10)</h2>
+        <p>Les 8 strates supérieures (hits, cartes numérotées, Case Hits et parallèles SP) représentent <strong>3,01 % du tirage mondial (~352 037 cartes)</strong>. Cliquez sur une strate pour le détail.</p>
+      </div>
+      <div class="panel">
+        <div class="pyramid-layout">
+          <div style="text-align:center;">
+            <svg id="pyramidSvg" viewBox="0 0 340 424" style="width:100%;max-width:340px;height:auto;"></svg>
+            <div style="display:flex;justify-content:center;gap:12px;font-size:11px;color:var(--text-muted);margin-top:6px;">
+              <span><strong style="color:var(--accent)">T01–T08 :</strong> 3,01 % (352k)</span>
+              <span><strong>T09–T10 :</strong> 96,99 % (11,33 M)</span>
+            </div>
+          </div>
+          <div>
+            <div class="pyr-row" style="height:26px;font-weight:700;font-size:10.5px;text-transform:uppercase;color:var(--text-dim);cursor:default;">
+              <span>Strate</span><span class="num">Tirage/c.</span><span class="num pyr-hide-sm">Volume</span><span class="num">% tirage</span><span class="num pyr-hide-sm">Hobby/bx</span>
+            </div>
+            <div id="pyramidRows"></div>
+          </div>
+        </div>
+        <div class="pyr-detail-box" id="pyramidDetail"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Strate</th><th>Catégorie &amp; familles</th><th class="center">Tirage/c.</th><th class="num">Hobby</th><th class="num">Value</th><th class="num">Total</th><th class="num">%</th><th class="num">Cumul</th><th class="num">Hobby/bx</th><th class="num">Value/bx</th></tr></thead>
+          <tbody id="pyramidFullTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="galerie" class="block">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">Section 03 · Galerie illustrée (21 visuels officiels)</span>
+        <h2>Photos des différentes raretés, marques et variations</h2>
+        <p>Visuels officiels Topps (archivés par Collectosk) illustrant les designs de base, parallèles, inserts, autographes et reliques jusqu'aux 1/1. Cliquez sur une photo pour zoomer.</p>
+      </div>
+      <div class="filter-bar" id="galleryFilters"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CHECKLIST (862 CARDS) -->
+  <section id="checklist" class="block">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">Section 04 · Suivi de collection interactif</span>
+        <h2>Checklist complète du set — 862 cartes (32 sous-sets)</h2>
+        <p>Cochez vos cartes et notez vos parallèles (ex. <em>Gold /50</em>, <em>Refractor</em>, <em>×2</em>). Sauvegarde automatique dans votre navigateur + export/import JSON et export CSV des cartes manquantes.</p>
+      </div>
+
+      <div class="cl-banner">
+        <div class="cl-top">
+          <div class="cl-big"><span id="clTotalOwned" style="color:var(--green)">0</span> <span style="color:var(--text-muted);font-size:15px;font-weight:500;">/ 862 cartes possédées</span></div>
+          <div style="font-size:14.5px;font-weight:700;" id="clTotalPct">0,0 % complété</div>
+        </div>
+        <div class="cl-bar-bg"><div class="cl-bar-fill" id="clGlobalBar"></div></div>
+        <div class="cl-cat-grid" id="clCatGrid"></div>
+      </div>
+
+      <div class="cl-toolbar">
+        <input type="search" id="clSearch" class="cl-input" placeholder="Rechercher pilote, écurie, n° (ex: Verstappen, Ferrari, TP-36, RC, Gary)...">
+        <select id="clSubsetSelect" class="cl-select" aria-label="Sous-set"></select>
+        <select id="clStatusSelect" class="cl-select" aria-label="Statut">
+          <option value="all">Toutes les cartes</option>
+          <option value="owned">Uniquement possédées</option>
+          <option value="missing">Uniquement manquantes</option>
+        </select>
+        <button class="cl-btn" type="button" id="clResetFiltersBtn">Effacer filtres</button>
+      </div>
+
+      <div class="cl-actions">
+        <div style="font-size:12.5px;color:var(--text-muted);" id="clFilterSummary">Chargement de la checklist...</div>
+        <div class="cl-btn-group">
+          <button class="cl-btn" type="button" id="clExpandAllBtn">Tout déplier</button>
+          <button class="cl-btn" type="button" id="clCollapseAllBtn">Tout replier</button>
+          <button class="cl-btn" type="button" id="clExportJsonBtn">Sauvegarde JSON</button>
+          <button class="cl-btn" type="button" id="clImportJsonBtn">Importer JSON</button>
+          <input type="file" id="clImportFile" accept=".json" style="display:none">
+          <button class="cl-btn" type="button" id="clExportCsvBtn">CSV Manquantes</button>
+          <button class="cl-btn danger" type="button" id="clClearAllBtn">Réinitialiser</button>
+        </div>
+      </div>
+
+      <div class="cl-subset-list" id="clSubsetList"></div>
+    </div>
+  </section>
+
+  <!-- BASE & PARALLELS -->
+  <section id="base" class="block">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">Section 05 · Cartes de base &amp; Parallèles</span>
+        <h2>8 sous-sets de base, échelles numérotées &amp; 12 parallèles non numérotées</h2>
+        <p>250 cartes de base (100 Papier + 150 Chrome) numérotées #1–225 + 25 Paddock Pass Chrome (#1–43 sél.). Rapport de <strong>24,3×</strong> entre papier (~81 400 ex.) et Chrome Black / Midnight (~3 350 ex., exclusif Hobby).</p>
+      </div>
+      <div class="callout gold">
+        <strong>Piège des couleurs :</strong> le <strong>Purple (Violet)</strong> est le <strong>1/1</strong> chez <em>Allen &amp; Ginter</em>, un <strong>/250</strong> chez <em>World on Wheels</em> et <em>Paddock Pass Papier</em>, et un <strong>/75</strong> chez <em>Chrome Black</em>, <em>Paddock Pass Chrome</em> et <em>Resurgence</em>. Les rainbows complets de <em>Paddock Pass Chrome</em> et <em>Resurgence</em> nécessitent les exclusivités Value.
+      </div>
+      <div class="tab-bar" data-tabgroup="baseTabs">
+        <button class="tab-btn active" data-tab="b-subsets" type="button">8 Sous-sets Base</button>
+        <button class="tab-btn" data-tab="b-odds" type="button">Cotes /299 → 1/1</button>
+        <button class="tab-btn" data-tab="b-ladders" type="button">Échelles Rainbow</button>
+        <button class="tab-btn" data-tab="b-unnum" type="button">12 Non Numérotées</button>
+      </div>
+      <div id="b-subsets" class="tab-pane active" data-tabgroup="baseTabs">
+        <div class="table-wrap"><table><thead><tr><th>Sous-set</th><th class="center">Type</th><th class="center">Cartes</th><th>Checklist</th><th class="center">Hobby</th><th class="center">Value</th><th class="num">Ex./c.</th><th class="num">Part H</th><th class="num">Num./c.</th></tr></thead><tbody id="baseSubsetsBody"></tbody></table></div>
+      </div>
+      <div id="b-odds" class="tab-pane" data-tabgroup="baseTabs">
+        <div class="panel-sub">Partage constant 66,0 % Hobby / 34,0 % Value (holdback moyen 3,65 %). *Purple Nebula tombe aux cotes /150 (~145 ex.).</div>
+        <div class="table-wrap"><table><thead><tr><th>Palier</th><th class="center">25 c. H</th><th class="center">25 c. V</th><th class="center">50 c. H</th><th class="center">50 c. V</th><th>Ex. en paquets / carte</th><th class="num">Part H</th></tr></thead><tbody id="baseOddsBody"></tbody></table></div>
+      </div>
+      <div id="b-ladders" class="tab-pane" data-tabgroup="baseTabs">
+        <div class="table-wrap"><table><thead><tr><th>Sous-set</th><th>Échelle numérotée</th><th class="center">Paliers</th><th class="num">Num./c.</th><th>Exclusivités &amp; pièges</th></tr></thead><tbody id="baseLaddersBody"></tbody></table></div>
+      </div>
+      <div id="b-unnum" class="tab-pane" data-tabgroup="baseTabs">
+        <div class="table-wrap"><table><thead><tr><th>Parallèle non num.</th><th>Sous-set</th><th class="center">Hobby</th><th class="center">Value</th><th class="center">Format</th><th class="num">Tirage/c.</th><th>Équivalent</th></tr></thead><tbody id="baseUnnumBody"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSERTS & GRAIL -->
+  <section id="inserts" class="block">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">Section 06 · Inserts, Hidden Hits &amp; The Grail</span>
+        <h2>392 inserts, « Hidden Hits » &amp; fresque The Grail 2026</h2>
+        <p>Paddock Pass et Resurgence cumulent 55,9 % des ~287 735 cartes numérotées, tandis que plusieurs cartes non numérotées rivalisent avec les paliers /10 à /50.</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title">Provenance des 287 735 cartes numérotées</div>
+          <div class="panel-sub">Base, inserts, reliques et autographes (incl. Purple Nebula*).</div>
+          <div class="donut-flex"><div id="brandDonutSvg"></div><div class="legend-list" id="brandDonutLegend"></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Échelle logarithmique des 15 « Hidden Hits » &amp; SSP</div>
+          <div class="panel-sub">Tirage estimé par carte vs repères /10, /50, /150 et /299.</div>
+          <div id="hiddenHitsChart"></div>
+        </div>
+      </div>
+      <div class="three-col" style="margin-bottom:18px;">
+        <div class="callout info" style="margin:0;"><strong>Piège Home Track (12×) :</strong> numéros <span class="mono">HT-1..22</span> réutilisés ! <em>Metallic</em> (Hobby 1:720) = <strong>~32 ex.</strong> vs <em>Paper Variation</em> = <strong>~376 ex.</strong></div>
+        <div class="callout" style="margin:0;border-left-color:var(--purple);"><strong>Illusion Lunar Legends :</strong> 1:12 en Hobby (~1 670 ex.) mais <strong>1:280 en Value</strong> (~220 ex.), d'où l'illusion d'un case hit en Blaster.</div>
+        <div class="callout gold" style="margin:0;"><strong>Exclusivités Hobby :</strong> <em>Gilded Collection</em> (base /99, 265 num./c.) et <em>Launched Into Orbit</em> (die-cut Saturne + Câmara, Tsolov, Herta).</div>
+      </div>
+      <div class="tab-bar" data-tabgroup="insTabs">
+        <button class="tab-btn active" data-tab="i-list" type="button">15 Sous-sets Inserts</button>
+        <button class="tab-btn" data-tab="i-odds" type="button">Cotes Parallèles Inserts</button>
+        <button class="tab-btn" data-tab="i-grail" type="button">The Grail 2026 (9 pièces)</button>
+      </div>
+      <div id="i-list" class="tab-pane active" data-tabgroup="insTabs">
+        <div class="table-wrap"><table><thead><tr><th>Insert (Cartes)</th><th class="center">Hobby</th><th class="center">Value</th><th class="num">Tirage/c.</th><th class="num">Part H</th><th>Parallèles numérotées</th></tr></thead><tbody id="insertListBody"></tbody></table></div>
+      </div>
+      <div id="i-odds" class="tab-pane" data-tabgroup="insTabs">
+        <div class="table-wrap"><table><thead><tr><th>Palier insert</th><th>Exclusifs Hobby (Gilded &amp; LIO — 25 c.)</th><th>Partagés H/V (Voltaic, CB, Lunar — 25 c.)</th></tr></thead><tbody id="insertOddsBody"></tbody></table></div>
+      </div>
+      <div id="i-grail" class="tab-pane" data-tabgroup="insTabs">
+        <div class="panel">
+          <div class="panel-title">Matrice The Grail 2026 — Plafond absolu de 35 fresques complètes</div>
+          <div class="panel-sub">Date limite de vérification physique : <strong>1er avril 2027</strong> (Grand Prix autographe 1/1 en or 24 carats). Goulots à 35 ex. : G-1, G-6 et G-8.</div>
+          <div class="grail-grid" id="grailCardsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HITS & 1/1 -->
+  <section id="hits" class="block">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">Section 07 · Autographes, Reliques &amp; Audit 1/1</span>
+        <h2>5 748 autographes, 21 071 reliques &amp; déficit de ~40 cartes 1/1</h2>
+        <p>Hormis <em>Chrome Black Base Auto</em> (~58 ex./sign.), tous les autographes sont numérotés à /25 ou moins. <em>Gilded Autographs</em> (on-card) et <em>Composite Swatch</em> sont exclusifs Hobby.</p>
+      </div>
+      <div class="callout" style="border-left-color:var(--pink);">
+        <strong>Carte phare — Max Verstappen « Simply Lovely » 1/1 :</strong> carte <em>Allen &amp; Ginter Purple 1/1</em> signée sur carte avec inscription manuscrite (palier le plus dur du set : <strong>1:62 748 H / 1:510 827 V</strong>, validant exactement 11 signataires : 8 H + 3 V).
+      </div>
+      <div class="two-col">
+        <div class="panel"><div class="panel-title">Volumes estimés : Autos &amp; Reliques</div><div class="panel-sub">94,8 % des autographes et 99,9 % des reliques sont en Hobby.</div><div id="hitsVolumeChart"></div></div>
+        <div class="panel"><div class="panel-title">Audit des 667 cartes 1/1 : checklist vs paquets</div><div class="panel-sub">Déficit exact de 3 cartes 1/1 sur chacun des 13 sous-sets partagés (−39) + 1 auto Paddock Pass (−1).</div><div id="oneOfOneChart"></div></div>
+      </div>
+      <div class="tab-bar" data-tabgroup="hitsTabs">
+        <button class="tab-btn active" data-tab="h-autos" type="button">20 Lignes Autographes</button>
+        <button class="tab-btn" data-tab="h-relics" type="button">25 Lignes Reliques</button>
+        <button class="tab-btn" data-tab="h-1o1" type="button">Audit 667 cartes 1/1</button>
+      </div>
+      <div id="h-autos" class="tab-pane active" data-tabgroup="hitsTabs">
+        <div class="table-wrap"><table><thead><tr><th>Sous-set</th><th>Palier</th><th class="center">Hobby</th><th class="center">Value</th><th class="num">H</th><th class="num">V</th><th class="num">Total</th><th>Signataires actifs</th></tr></thead><tbody id="autosTableBody"></tbody></table></div>
+      </div>
+      <div id="h-relics" class="tab-pane" data-tabgroup="hitsTabs">
+        <div class="table-wrap"><table><thead><tr><th>Sous-set</th><th>Palier</th><th class="center">Hobby</th><th class="center">Value</th><th class="num">H (502k–510k)</th><th class="num">V</th><th>Tirage / sujets actifs</th></tr></thead><tbody id="relicsTableBody"></tbody></table></div>
+      </div>
+      <div id="h-1o1" class="tab-pane" data-tabgroup="hitsTabs">
+        <div class="table-wrap"><table><thead><tr><th>Famille 1/1</th><th>Sous-sets</th><th class="num">Max</th><th class="num">H</th><th class="num">V</th><th class="num">En paquets</th><th class="num">Déficit</th></tr></thead><tbody id="oneOfOneTableBody"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULATOR -->
+  <section id="simulateur" class="block">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">Section 08 · Probabilités &amp; Simulateur</span>
+        <h2>Simulateur d'ouverture (Poisson), variance &amp; coût par hit</h2>
+        <p>Calcul en temps réel selon <strong>P(X ≥ 1) = 1 − e⁻λ</strong> sur la feuille officielle Topps.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><span>Calculateur interactif d'ouverture</span><span class="badge b-blue">Loi de Poisson</span></div>
+        <div class="sim-presets" id="simPresets">
+          <button class="preset-btn" type="button" data-sim="1,0,195,30">1 Hobby Box (195 €)</button>
+          <button class="preset-btn" type="button" data-sim="1,0,290,39">1 Hobby Box (Marché 290 €)</button>
+          <button class="preset-btn" type="button" data-sim="6,0,195,30">1/2 Caisse Hobby (6 bx)</button>
+          <button class="preset-btn" type="button" data-sim="12,0,195,30">1 Caisse Hobby (12 bx)</button>
+          <button class="preset-btn" type="button" data-sim="0,6,195,30">6 Value Boxes (180 €)</button>
+          <button class="preset-btn" type="button" data-sim="0,40,195,30">1 Caisse Value (40 bx)</button>
+        </div>
+        <div class="sim-controls">
+          <div class="sim-field"><label for="simHB">Hobby Boxes <strong id="simHBVal">12</strong></label><input type="range" id="simHB" min="0" max="48" value="12"></div>
+          <div class="sim-field"><label for="simVB">Value Boxes <strong id="simVBVal">0</strong></label><input type="range" id="simVB" min="0" max="120" value="0"></div>
+          <div class="sim-field"><label for="simPriceHB">Prix / Hobby (€)</label><input type="number" id="simPriceHB" min="50" max="800" step="5" value="195"></div>
+          <div class="sim-field"><label for="simPriceVB">Prix / Value (€)</label><input type="number" id="simPriceVB" min="10" max="150" step="1" value="30"></div>
+        </div>
+        <div class="sim-summary" id="simSummary"></div>
+        <div class="table-wrap" style="margin-bottom:0">
+          <table><thead><tr><th>Hit</th><th class="num">Espérance (λ)</th><th class="num">Chance ≥ 1</th><th class="num">Risque 0</th><th class="num">Coût implicite / hit</th></tr></thead><tbody id="simResultsBody"></tbody></table>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <strong>Variance des caisses Hobby :</strong> avec 1,563 autographe/caisse en moyenne sans garantie, <strong>20,94 %</strong> des caisses de 12 boîtes n'ont <strong>0 autographe</strong>, 32,74 % en ont 1, 25,59 % en ont 2, et 20,73 % en ont 3+. Deux caisses à vide d'affilée arrivent dans 4,39 % des cas.
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title">Heatmap P(≥ 1 hit) par échelle</div>
+          <div class="table-wrap" style="margin-bottom:0">
+            <table><thead><tr><th>Hit</th><th class="center">1 HB</th><th class="center">6 HB</th><th class="center">12 HB</th><th class="center">24 HB</th><th class="center">1 VB</th><th class="center">40 VB</th></tr></thead><tbody id="heatmapTableBody"></tbody></table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Coût implicite par hit (MSRP FR : 195 € vs 30 €)</div>
+          <div id="costCompareChart"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENCHMARK & STRATEGY -->
+  <section id="benchmark" class="block" style="border-bottom:none;">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">Section 09 · Comparatif Topps F1 (2024–2026) &amp; Stratégie</span>
+        <h2>Positionnement dans la gamme Topps F1 &amp; 4 repères pratiques</h2>
+      </div>
+      <div class="two-col">
+        <div class="panel"><div class="panel-title">Volume total imprimé (millions)</div><div id="benchVolumeChart"></div></div>
+        <div class="panel"><div class="panel-title">Tirage carte de base / carte (milliers)</div><div id="benchBaseChart"></div></div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Collection</th><th class="center">Sortie</th><th>Formats</th><th class="num">Cartes</th><th class="num">Hobby Bx</th><th>Base / carte</th><th class="center">Autos/HB</th><th class="center">1/1/HB</th><th class="num">MSRP US</th></tr></thead><tbody id="benchmarkTableBody"></tbody></table>
+      </div>
+      <div class="strat-grid" style="margin-top:24px;">
+        <div class="strat-card"><div class="strat-num">1</div><h3>Hobby proche du MSRP (180–210 €)</h3><p>Indispensable pour <em>Gilded On-Card</em>, <em>Composite Swatch</em>, <em>Grand Slam</em>, <em>Home Track Metallic</em> et <em>Moon Beam</em>. Au-dessus de 260–300 €, l'achat à l'unité (<em>singles</em>) devient nettement plus rationnel.</p></div>
+        <div class="strat-card"><div class="strat-num">2</div><h3>Mixer Hobby et singles pour les rainbows</h3><p>Impossible de boucler un rainbow <em>Paddock Pass Chrome</em> (Grey /250) ou <em>Resurgence</em> (Lavender /299, Static, Shock) en Hobby seul : ciblez ces exclusivités Value à l'unité.</p></div>
+        <div class="strat-card"><div class="strat-num">3</div><h3>Calibrer ses attentes sur la Value Box (30 €)</h3><p>Bon format découverte (40 cartes, 6 inserts, ~1 numérotée / 2 boîtes) avec une petite chance sur <em>Nocturnal</em> / <em>Grail</em>, mais quasi aucune sur les autographes (0,16 %) et reliques (0,01 %).</p></div>
+        <div class="strat-card"><div class="strat-num">4</div><h3>Vérifier les 4 « Hidden Hits » au tri</h3><p>Contrôlez chaque carte non numérotée : <strong>Midnight Moon Beam</strong> (~10 ex.), <strong>Home Track Metallic</strong> (~32 ex. vs Paper ~376 ex.), <strong>PP Chrome Gold Minted</strong> (~70 ex.) et <strong>Resurgence High Voltage</strong> (~139 ex.).</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    Sources : feuille officielle Topps (29 déc. 2026, 206 lignes), checklist officielle (862 cartes / 32 sous-sets), HobbyMonitor, Chase the Grid, Grid Cards UK, ChecklistCenter et galerie officielle Collectosk.
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fermer">&times;</button>
+    <div class="lightbox-img-wrap" id="lbImgWrap"></div>
+    <div class="lightbox-info" id="lbInfo"></div>
+  </div>
+</div>
+
+<script>
+window.onerror = function(msg, src, line) {
+  var box = document.getElementById('jsErrorBox');
+  if (box) { box.style.display = 'block'; box.textContent = 'Erreur script (ligne ' + line + ') : ' + msg; }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+  var IMG_BASE = 'https://www.collectosk.com/wp-content/uploads/racing/2026/2026-topps-composite-formula-1/2026-topps-composite-formula-1-racing-cards-';
+  var el = function(id) { return document.getElementById(id); };
+  var fmtInt = function(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u202F'); };
+  var fmtDec = function(n, d) { return n.toFixed(d === undefined ? 2 : d).replace('.', ','); };
+  var fmtEUR = function(n) { return n >= 1000 ? fmtInt(n) + '\u202F€' : fmtDec(n, 2) + '\u202F€'; };
+  var esc = function(s) { return String(s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); };
+
+  function fillTable(id, rows, cls) {
+    var tb = el(id);
+    if (!tb) return;
+    tb.innerHTML = rows.map(function(r, ri) {
+      var bold = (id === 'oneOfOneTableBody' && ri === rows.length - 1);
+      return '<tr class="' + (bold ? 'row-accent' : '') + '">' + r.map(function(c, ci) {
+        return '<td class="' + ((cls && cls[ci]) || '') + '">' + (bold ? '<strong>' + c + '</strong>' : c) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+  }
+
+  // --- 1. REPORT DATASETS ---
+  var formatCompareData = [
+    ['Configuration physique', '12 paquets × 8 cartes (96 cartes) · 12 boîtes / caisse', '8 paquets × 5 cartes (40 cartes) · 40 boîtes / caisse', '2 formats commercialisés'],
+    ['Prix officiel (MSRP fin déc. 2026)', '195,00 € FR (EQL) · 185 € UE · 169,99 $ préco / 179,99 $ US', '30,00 € FR/ES · 29,99 $ US · 25,00 £ UK', 'Ratio prix FR : 6,5× (US : 6,0×)'],
+    ['Marché secondaire (30–31 déc. 2026)', '240–315 € UE · 199 £ UK · 200–300 $ US · 436 € StockX', '39 € (Card Culture) · 35 £ (Grid Cards UK) · 39 $ US', 'Surcote Hobby : +25 % à +60 %'],
+    ['Paquets produits (estimation)', '~501 975 (borne haute Hits : ~509 628)', '~1 532 480 (diviseurs entiers)', '~2 034 455 (~2,04 M borne haute)'],
+    ['Boîtes & caisses estimées', '~41 831 boîtes (~3 486 cs) [42 469 bx / 3 539 cs]', '~191 560 boîtes (4 789 caisses de 40)', '~233 391 boîtes (~8 275 caisses)'],
+    ['Cartes imprimées totales', '~4 015 800 cartes (34,4 %)', '~7 662 400 cartes (65,6 %)', '~11 678 200 cartes (~11,7 M)'],
+    ['Cartes numérotées / boîte', '4,34 (4,45 incl. Purple Nebula) — 4 annoncées', '0,52 (0,53 incl. Purple Nebula) — ~1 / 1,9 bx', 'Hobby 8,4× plus dense / boîte'],
+    ['Inserts (tous types) / boîte', '12,92 (12 annoncés)', '6,11 (6 annoncés)', 'Hobby 2,1× plus dense / boîte'],
+    ['Chrome Black & Midnight Base / boîte', '4,00 (2 de chaque en moyenne)', '0 (absentes en Value)', '100 % Hobby'],
+    ['Autographes (incl. Auto Relics) / boîte', '0,130 (1 / 7,68 boîtes · 1,56 / caisse)', '0,00156 (1 / 643 boîtes · ~298 au total)', 'Hobby 83,7× plus dense / boîte'],
+    ['Reliques (standalone) / boîte', '0,503 (1 / 1,99 boîtes · ~6,0 / caisse)', '0,00011 (1 / 9 084 boîtes · ~21 au total)', 'Hobby ~4 570× plus dense / boîte'],
+    ['Cartes 1/1 (tous subsets) / boîte', '0,0118 (1 / 85,0 boîtes · ~492 en Hobby)', '0,00069 (1 / 1 444 boîtes · ~133 en Value)', 'Hobby 17,0× plus dense / boîte'],
+    ['The Grail (G-2, G-5, G-8) / boîte', '0,00241 (1 / 414 boîtes · 101 ex. Hobby)', '0,000256 (1 / 3 910 boîtes · 49 ex. Value)', 'Hobby 9,4× plus dense / boîte'],
+    ['Exclusivités majeures', 'Gilded Autos on-card, Gilded Collection, Launched Into Orbit, Composite Swatch, Gold Minted, Moon Beam Base, Home Track Metallic, Reliques /10 à 1/1', 'Resurgence Static & Shock, Lavender Surge /299, Paddock Pass Chrome Grey /250 & Grey Lava /250', 'Rainbows complets impossibles en Hobby seul']
+  ];
+
+  var prodDonutData = [
+    { name: 'Base Papier (A&G, WoW, Paddock Pass)', cards: 5914939, pct: 50.65, color: '#64748b' },
+    { name: 'Base Chrome (PP Chrome, Resurgence, Cosmic)', cards: 3038405, pct: 26.02, color: '#94a3b8' },
+    { name: 'Inserts Standards (Flashbacks, Voltaic...)', cards: 1656808, pct: 14.19, color: '#06b6d4' },
+    { name: 'Parallèles Non Num. (Static, Refractors...)', cards: 589024, pct: 5.04, color: '#10b981' },
+    { name: 'Parallèles Numérotées (Base & Inserts)', cards: 271313, pct: 2.32, color: '#3b82f6' },
+    { name: 'Base Chrome SP (Chrome Black & Midnight)', cards: 167325, pct: 1.43, color: '#a855f7' },
+    { name: 'Hits Rares (Reliques, Autos, SSP & SP)', cards: 40386, pct: 0.35, color: '#e10600' }
+  ];
+
+  var asymmetryData = [
+    { label: 'Boîtes produites', h: 17.92, v: 82.08 },
+    { label: 'Cartes imprimées', h: 34.39, v: 65.61 },
+    { label: 'Cartes numérotées', h: 64.71, v: 35.29 },
+    { label: 'Cartes 1/1 (en paquets)', h: 78.77, v: 21.23 },
+    { label: 'Case Hits / SSP (incl. Grail)', h: 80.97, v: 19.03 },
+    { label: 'Autographes (incl. Auto Relics)', h: 94.82, v: 5.18 },
+    { label: 'Reliques (memorabilia)', h: 99.90, v: 0.10 }
+  ];
+
+  var anchorData = [
+    ['Launched Into Orbit SuperFractor (Hobby)', 25, 1, '1:20 079', '501 975', '41 831', 'Cluster 1 : Inserts Hobby (~3 486 cs)'],
+    ['Gilded Collection SuperFractor (Hobby)', 25, 1, '1:20 079', '501 975', '41 831', 'Confirmation Cluster 1'],
+    ['Home Track Black 1/1 (Hobby)', 22, 1, '1:22 817', '501 974', '41 831', 'Confirmation Cluster 1'],
+    ['Gilded Electroblack /5 & LIO Red /5 (H)', 25, 5, '1:4 016', '502 000', '41 833', 'Cohérent 0 % holdback à 502k'],
+    ['Gilded Autographs SuperFractor (Hobby)', 24, 1, '1:21 235', '509 640', '42 470', 'Cluster 2 : Hits Auto/Reliques (+1,5 %)'],
+    ['Composite Swatch Auto Gold 1/1 (Hobby)', 23, 1, '1:22 158', '509 634', '42 470', 'Confirmation Cluster 2'],
+    ['PTL / Top Crop / A&G Relics 1/1 (Hobby)', 28, 1, '1:18 201', '509 628', '42 469', 'Cluster 2 (~3 539 caisses)'],
+    ['Grand Slam Relics FoilFractor 1/1 (Hobby)', 9, 1, '1:56 625', '509 625', '42 469', 'Confirmation Cluster 2'],
+    ['PTL / Top Crop Gold & Orange (Value, ×4)', '1 ex.', '—', '1:1 532 480', '1 532 480', '191 560', '4 789 caisses exactes de 40 bx'],
+    ['A&G Base / PTL & TC Green (Value, ×3)', '2 ex.', '—', '1:766 240', '1 532 480', '191 560', '2 cartes/ligne en Value'],
+    ['Paddock Pass Auto FoilFractor 1/1 (Value)', '10 ex.', '—', '1:153 248', '1 532 480', '191 560', '10 cartes 1/1 en Value'],
+    ['Resurgence Lavender Surge /299 (Value)', 25, 299, '1:212', '1 584 700*', '—', '*3,30 % holdback à 1 532 480 pk'],
+    ['PP Chrome Grey & Grey Lava /250 (Value)', 25, 250, '1:254', '1 587 500*', '—', '*3,47 % holdback à 1 532 480 pk']
+  ];
+
+  var pyramidData = [
+    { t:'T01', short:'T01 · 1/1', name:'Graal Absolu — 1/1', ex:'SuperFractor, FoilFractor, Purple, Black Light, Gold', perCard:'1 ex.', h:492, v:133, tot:625, pct:0.0054, cum:0.0054, hBox:'0,0118 (1:85)', vBox:'0,0007 (1:1 444)', color:'#e10600', fg:'#fff' },
+    { t:'T02', short:'T02 · /5', name:'Ultra-Rare — /5', ex:'Red, Daybreak, Electroblack, Red Flare, Autos/Reliques /5', perCard:'~5 ex.', h:2352, v:612, tot:2964, pct:0.0254, cum:0.0307, hBox:'0,0562 (1:18)', vBox:'0,0032 (1:313)', color:'#ec4899', fg:'#fff' },
+    { t:'T03', short:'T03 · /10–/12', name:'Super-Rare — /10 à /12 & Moon Beam', ex:'Black /10, Rose Gold, Midnight /12, Moon Beam Base (~10)', perCard:'10–12 ex.', h:4849, v:1216, tot:6066, pct:0.0519, cum:0.0827, hBox:'0,1159 (1:8,6)', vBox:'0,0063 (1:158)', color:'#a855f7', fg:'#fff' },
+    { t:'T04', short:'T04 · /25', name:'Très Rare — /25', ex:'Orange, Moonrise, RayWave Gold, Autos/Reliques /25', perCard:'~24–25 ex.', h:11548, v:3011, tot:14558, pct:0.1247, cum:0.2073, hBox:'0,2761 (1:3,6)', vBox:'0,0157 (1:64)', color:'#f97316', fg:'#fff' },
+    { t:'T05', short:'T05 · Case Hits & Grail', name:'Case Hits, SSP, Grail & Gold Minted', ex:'Nocturnal, Retro Vision, Triumvirates, Home Track Métal, Grail, Gold Minted, CB Auto Base', perCard:'29–70 ex.', h:7301, v:1060, tot:8361, pct:0.0716, cum:0.2789, hBox:'0,1745 (1:5,7)', vBox:'0,0055 (1:181)', color:'#eab308', fg:'#111', hi:true },
+    { t:'T06', short:'T06 · /49–/75', name:'Rare Numérotée — /49 à /75', ex:'Lunar Moon Beam /49, Gold /50, Purple /75, Dusk /75', perCard:'47–75 ex.', h:32274, v:11470, tot:43745, pct:0.3746, cum:0.6535, hBox:'0,7715 (1:1,3)', vBox:'0,0599 (1:17)', color:'#2563eb', fg:'#fff' },
+    { t:'T07', short:'T07 · /99–/150 & Reliques', name:'Peu Commune & Reliques Base — /99 à /150', ex:'Green/Blue /99, /125, /149, /150, Reliques Base (~88–104)', perCard:'88–150 ex.', h:73279, v:29417, tot:102696, pct:0.8794, cum:1.5329, hBox:'1,7518', vBox:'0,1536 (1:6,5)', color:'#3b82f6', fg:'#fff' },
+    { t:'T08', short:'T08 · /175–/299 & SP', name:'Parallèles Courantes & SP — /175 à /299', ex:'/175 à /299, High Voltage (~139), White Hole (~279), HT Paper (~376), Nucleus (~418)', perCard:'139–418 ex.', h:112543, v:60480, tot:173023, pct:1.4816, cum:3.0145, hBox:'2,6904', vBox:'0,3157 (1:3,2)', color:'#06b6d4', fg:'#111' },
+    { t:'T09', short:'T09 · Inserts Std & Réfracteurs', name:'Inserts Std, Chrome SP & Réfracteurs', ex:'Chrome Black & Midnight Base (3 350), Voltaic, Refractors, Static/Shock (7 660)', perCard:'837–11k ex.', h:648384, v:1046282, tot:1694667, pct:14.5114, cum:17.5259, hBox:'15,5000', vBox:'5,4619', color:'#64748b', fg:'#fff' },
+    { t:'T10', short:'T10 · Base & Communs', name:'Cartes de Base & Inserts Communs', ex:'Cosmic (25,4k), Resurgence/PP Chrome (35,4k), PP Papier (37k), Flashbacks (45,2k), A&G/WoW (81,4k)', perCard:'25,4k–81,4k', h:3122777, v:6508719, tot:9631496, pct:82.4741, cum:100.00, hBox:'74,6518', vBox:'33,9774', color:'#475569', fg:'#fff' }
+  ];
+
+  // 21 verified official Topps card visuals (Collectosk archive)
+  var galleryPhotos = [
+    { id:'hamilton-cosmic', clKey:'cosmic-chrome__108', cat:'Base', tier:'T10 · Base Chrome', badgeCls:'b-gray', driver:'Lewis Hamilton', subset:'Cosmic Chrome Base (#108)', odds:'1:1 H · 1:2 V', run:'~25 400 ex./carte', note:'Design galactique sur 50 sujets (22 pilotes + 28 légendes).', file:'cosmic-chrome-base-card-hamilton.avif' },
+    { id:'gary-ag', clKey:'allen-ginter__99', cat:'Base', tier:'T10 · Base Papier', badgeCls:'b-gray', driver:'Gary the Groundhog', subset:'Allen & Ginter Base (#99)', odds:'1:1 H · 1:1 V', run:'~81 400 ex./carte', note:'Mascotte du GP du Canada aux côtés de Lionel the Lizard (#100).', file:'allen-and-ginter-base-card-gary-the-groundhog.avif' },
+    { id:'sainz-blue', clKey:'pp-paper__10', cat:'Parallèles', tier:'T07 · /150', badgeCls:'b-blue', driver:'Carlos Sainz', subset:'Blue Parallel (/150)', odds:'1:105 à 1:210 H', run:'150 ex. (~145 pk)', note:'Partage 66 % Hobby / 34 % Value.', file:'blue-parallel-sainz.avif' },
+    { id:'hadjar-orange-lava', clKey:'pp-chrome__6', cat:'Parallèles', tier:'T04 · /25', badgeCls:'b-orange', driver:'Isack Hadjar', subset:'Paddock Pass Chrome Orange Lava (/25)', odds:'1:1 266 H · 1:7 500 V', run:'25 ex. (~24 pk)', note:'Rainbow le plus dense (19 paliers num., 1 727 num./carte).', file:'paddock-pass-chrome-variation-orange-lava-parallel-hadjar.avif' },
+    { id:'senna-flashbacks', clKey:'heritage-flashbacks__HF1-4', cat:'Inserts', tier:'T10 · Insert', badgeCls:'b-gray', driver:'Ayrton Senna', subset:'Heritage F1 Flashbacks (HF1-4)', odds:'1:3 H · 1:3 V', run:'~45 200 ex./carte', note:'Design rétro Topps 1971.', file:'heritage-f1-flashbacks-insert-senna.avif' },
+    { id:'bearman-hometrack', clKey:'home-track-metal__HT-15', cat:'Inserts', tier:'T05 · SSP ~32 ex.', badgeCls:'b-gold', driver:'Oliver Bearman', subset:'Home Track (HT-15 · Metallic vs Paper)', odds:'1:720 H (Métal)', run:'~32 ex. vs ~376 ex.', note:'Même n° HT-15 sur les deux versions : Metallic 12× plus rare.', file:'home-track-insert-bearman.avif' },
+    { id:'norris-gilded-black', clKey:'auto-gilded__CGA-LN', cat:'Autographes /10–/5', tier:'T03 · Auto /10', badgeCls:'b-purple', driver:'Lando Norris', subset:'Gilded Autographs Black/Gold (/10)', odds:'1:2 123 H (Excl. H)', run:'10 ex. (On-Card)', note:'Signature sur carte (On-Card), exclusivité Hobby.', file:'gilded-autograph-black-parallel-norris.avif' },
+    { id:'verstappen-gilded-red', clKey:'auto-gilded__CGA-MV', cat:'Autographes /10–/5', tier:'T02 · Auto /5', badgeCls:'b-red', driver:'Max Verstappen', subset:'Gilded Autographs Red/Gold (/5)', odds:'1:4 247 H (Excl. H)', run:'5 ex. (On-Card)', note:'Max 41 exemplaires signés Gilded par pilote.', file:'gilded-autograph-red-parallel-verstappen.avif' },
+    { id:'leclerc-gilded-red', clKey:'auto-gilded__CGA-CL', cat:'Autographes /10–/5', tier:'T02 · Auto /5', badgeCls:'b-red', driver:'Charles Leclerc', subset:'Gilded Autographs Red/Gold (/5)', odds:'1:4 247 H (Excl. H)', run:'5 ex. (Color Match)', note:'Color Match rouge Ferrari, signé On-Card, exclusif Hobby.', file:'gilded-autograph-red-parallel-leclerc.avif' },
+    { id:'lindblad-pp-red', clKey:'auto-pp__12', cat:'Autographes /10–/5', tier:'T02 · RC Auto /5', badgeCls:'b-red', driver:'Arvid Lindblad (RC)', subset:'Paddock Pass Signatures Red (/5)', odds:'1:2 642 H · 1:66 630 V', run:'5 ex. (Unique RC)', note:'Seul pilote Rookie (RC) officiel du set.', file:'paddock-pass-signatures-red-parallel-lindblad.avif' },
+    { id:'lindblad-gilded-1o1', clKey:'auto-gilded__CGA-AL', cat:'Autographes 1/1', tier:'T01 · Auto 1/1', badgeCls:'b-red', driver:'Arvid Lindblad (RC)', subset:'Gilded Autographs SuperFractor 1/1', odds:'1:21 235 H (Excl. H)', run:'1/1 Unique (On-Card)', note:'Graal Rookie On-Card du set, exclusivité Hobby.', file:'gilded-autograph-superfractor-parallel-lindbald.avif' },
+    { id:'antonelli-gilded-1o1', clKey:'auto-gilded__CGA-KA', cat:'Autographes 1/1', tier:'T01 · Auto 1/1', badgeCls:'b-red', driver:'Kimi Antonelli', subset:'Gilded Autographs SuperFractor 1/1', odds:'1:21 235 H (Excl. H)', run:'1/1 Unique (On-Card)', note:'Exclusivité Hobby, Mercedes-AMG PETRONAS.', file:'gilded-autograph-superfractor-parallel-antonelli.avif' },
+    { id:'antonelli-cb-1o1', clKey:'auto-cb__54', cat:'Autographes 1/1', tier:'T01 · Auto 1/1', badgeCls:'b-red', driver:'Kimi Antonelli', subset:'Chrome Black Autographs SuperFractor 1/1', odds:'1:27 888 H · 1:306 496 V', run:'1/1 Unique', note:'23/23 SuperFractors complets (18 Hobby + 5 Value).', file:'chrome-black-autographs-superfractor-parallel-antonelli.avif' },
+    { id:'alonso-ag-1o1', clKey:'auto-ag__81', cat:'Autographes 1/1', tier:'T01 · Auto 1/1', badgeCls:'b-purple', driver:'Fernando Alonso', subset:'Allen & Ginter Autographs Purple 1/1', odds:'1:62 748 H · 1:510 827 V', run:'1/1 Unique', note:'Palier d’auto le plus dur (même famille que la Simply Lovely 1/1).', file:'allen-and-ginter-autograph-purple-parallel-alonso.avif' },
+    { id:'verstappen-csa-1o1', clKey:'auto-csa__CSA-MV', cat:'Autographes 1/1', tier:'T01 · Auto Relic 1/1', badgeCls:'b-gold', driver:'Max Verstappen', subset:'Composite Swatch Auto Relic Gold 1/1', odds:'1:22 158 H (Excl. H)', run:'1/1 Unique', note:'Signature + mémorabilia de course, exclusivité Hobby.', file:'composite-swatch-autograph-relic-gold-parallel-verstappen.avif' },
+    { id:'hamilton-ptl-1o1', clKey:'relic-ptl__PLR-7', cat:'Reliques 1/1', tier:'T01 · Relique 1/1', badgeCls:'b-red', driver:'Lewis Hamilton', subset:'Push the Limits Relics FoilFractor 1/1', odds:'1:18 201 H (Excl. H)', run:'1/1 Unique', note:'Paliers /10, /5 et 1/1 strictement exclusifs Hobby.', file:'push-the-limits-relic-foilfractor-parallel-hamilton.avif' },
+    { id:'colapinto-ptl-1o1', clKey:'relic-ptl__PLR-18', cat:'Reliques 1/1', tier:'T01 · Relique 1/1', badgeCls:'b-red', driver:'Franco Colapinto', subset:'Push the Limits Relics FoilFractor 1/1', odds:'1:18 201 H (Excl. H)', run:'1/1 Unique', note:'FoilFractor 1/1 BWT Alpine F1 Team.', file:'push-the-limits-relic-foilfractor-parallel-colapinto.avif' },
+    { id:'hamilton-gsr-1o1', clKey:'relic-gs__GSR-4', cat:'Reliques 1/1', tier:'T01 · Jumbo 1/1', badgeCls:'b-gold', driver:'Lewis Hamilton', subset:'Grand Slam Relics FoilFractor 1/1', odds:'1:56 625 H (Excl. H)', run:'1/1 Unique (Patch #44)', note:'Série Jumbo des 9 vainqueurs de Grand Chelem F1.', file:'grand-slam-relic-foilfractor-parallel-hamilton.avif' },
+    { id:'verstappen-gsr-1o1', clKey:'relic-gs__GSR-2', cat:'Reliques 1/1', tier:'T01 · Jumbo 1/1', badgeCls:'b-gold', driver:'Max Verstappen', subset:'Grand Slam Relics FoilFractor 1/1', odds:'1:56 625 H (Excl. H)', run:'1/1 Unique (Logo RB)', note:'Relique 1/1 la plus rare du produit (1:56 625 Hobby).', file:'grand-slam-relic-foilfractor-parallel-verstappen.avif' },
+    { id:'villeneuve-gsr-1o1', clKey:'relic-gs__GSR-9', cat:'Reliques 1/1', tier:'T01 · Jumbo 1/1', badgeCls:'b-gold', driver:'Gilles Villeneuve', subset:'Grand Slam Relics FoilFractor 1/1', odds:'1:56 625 H (Excl. H)', run:'1/1 Unique (Combinaison)', note:'Pièce historique de combinaison (GSR-9).', file:'grand-slam-relic-foilfractor-parallel-villeneuve.avif' },
+    { id:'mansell-gsr-1o1', clKey:'relic-gs__GSR-8', cat:'Reliques 1/1', tier:'T01 · Jumbo 1/1', badgeCls:'b-gold', driver:'Nigel Mansell', subset:'Grand Slam Relics FoilFractor 1/1', odds:'1:56 625 H (Excl. H)', run:'1/1 Unique (Sponsor)', note:'Patch de combinaison du champion 1992 (GSR-8).', file:'grand-slam-relic-foilfractor-parallel-mansell.avif' }
+  ];
+  var photoById = {}, photoByClKey = {};
+  galleryPhotos.forEach(function(p){ p.url = IMG_BASE + p.file; photoById[p.id] = p; photoByClKey[p.clKey] = p.id; });
+
+  // --- 2. COMPLETE 862-CARD CHECKLIST (32 SUBSETS) ---
+  var D22 = [
+    ['LN','Lando Norris','McLaren Mastercard F1 Team'], ['OP','Oscar Piastri','McLaren Mastercard F1 Team'],
+    ['GR','George Russell','Mercedes-AMG PETRONAS F1 Team'], ['KA','Kimi Antonelli','Mercedes-AMG PETRONAS F1 Team'],
+    ['MV','Max Verstappen','Oracle Red Bull Racing'], ['IH','Isack Hadjar','Oracle Red Bull Racing'],
+    ['CL','Charles Leclerc','Scuderia Ferrari HP'], ['LH','Lewis Hamilton','Scuderia Ferrari HP'],
+    ['AA','Alex Albon','Atlassian Williams F1 Team'], ['CS','Carlos Sainz','Atlassian Williams F1 Team'],
+    ['LL','Liam Lawson','VISA Cash App Racing Bulls F1 Team'], ['AL','Arvid Lindblad','VISA Cash App Racing Bulls F1 Team',1],
+    ['FA','Fernando Alonso','Aston Martin Aramco F1 Team'], ['LS','Lance Stroll','Aston Martin Aramco F1 Team'],
+    ['OB','Oliver Bearman','TGR Haas F1 Team'], ['EO','Esteban Ocon','TGR Haas F1 Team'],
+    ['NH','Nico Hulkenberg','Audi Revolut F1 Team'], ['GB','Gabriel Bortoleto','Audi Revolut F1 Team'],
+    ['PG','Pierre Gasly','BWT Alpine F1 Team'], ['FC','Franco Colapinto','BWT Alpine F1 Team'],
+    ['SP','Sergio Perez','Cadillac Formula 1 Team'], ['VB','Valtteri Bottas','Cadillac Formula 1 Team']
+  ].map(function(x){ return { c:x[0], n:x[1], t:x[2], rc:!!x[3] }; });
+  var DM = {}; D22.forEach(function(d){ DM[d.c] = d; });
+  var D20 = D22.filter(function(d){ return d.c !== 'IH' && d.c !== 'AL'; });
+  var seqD = function(start, pre) { return D22.map(function(d, i){ return { num:(pre||'')+(start+i), name:d.n, team:d.t, rc:d.rc }; }); };
+  var mkList = function(str, start, pre, team) {
+    return str.split('|').map(function(n, i){ return { num:(pre||'')+(start+i), name:n, team:team||'F1 Legend' }; });
+  };
+
+  var ppBase50 = seqD(1).concat(
+    'Andrea Stella|Toto Wolff|Laurent Mekies|Frédéric Vasseur|James Vowles|Alan Permane|Adrian Newey|Ayao Komatsu|Mattia Binotto|Steve Nielsen|Graeme Lowdon'
+      .split('|').map(function(n,i){ return { num:String(23+i), name:n, team:'Team Principal' }; }),
+    mkList('David Coulthard|Mika Häkkinen|Alain Prost|Mario Andretti|Jackie Stewart|Emerson Fittipaldi|Jacques Villeneuve|Damon Hill|Nigel Mansell|Kimi Räikkönen|Jody Scheckter|Rubens Barrichello|Gerhard Berger|Mark Webber|Jean Alesi|Giancarlo Fisichella|Juan Pablo Montoya', 34)
+  );
+  var cbBase25 = seqD(51).concat(mkList('Kimi Räikkönen|Damon Hill|Alain Prost', 73));
+  var agBase25 = [
+    ['76','Lando Norris','McLaren Mastercard F1 Team'],['77','Max Verstappen','Oracle Red Bull Racing'],
+    ['78','Charles Leclerc','Scuderia Ferrari HP'],['79','Lewis Hamilton','Scuderia Ferrari HP'],
+    ['80','Arvid Lindblad','VISA Cash App Racing Bulls F1 Team',1],['81','Fernando Alonso','Aston Martin Aramco F1 Team'],
+    ['82','Pierre Gasly','BWT Alpine F1 Team'],['83','Alain Prost','F1 Legend'],['84','Mario Andretti','F1 Legend'],
+    ['85','Jackie Stewart','F1 Legend'],['86','Nigel Mansell','F1 Legend'],['87','Martin Brundle','F1 Legend'],
+    ['88','Jim Clark','F1 Legend'],['89','Kimi Räikkönen','F1 Legend'],['90','Emerson Fittipaldi','F1 Legend'],
+    ['91','Stirling Moss','F1 Legend'],['92','Track Marshals','Symbole F1'],['93','The Checkered Flag','Symbole F1'],
+    ['94','The Grid','Symbole F1'],['95','Autódromo Hermanos Rodríguez','Circuit · Mexico City'],
+    ['96','Castle Section','Circuit · Azerbaïdjan'],['97','COTA Tower','Circuit · Austin'],
+    ['98','Eau Rouge','Circuit · Spa-Francorchamps'],['99','Gary The Groundhog','Mascotte Paddock'],
+    ['100','Lionel The Lizard','Mascotte Paddock']
+  ].map(function(x){ return { num:x[0], name:x[1], team:x[2], rc:!!x[3] }; });
+
+  var tp72 = 'LN,MV,GR,OP,LN,GR,MV,LN,OP,OP,GR,LN,OP,MV,CL,OP,LN,GR,MV,LN,OP,LN,CL,OP,OP,LN,CL,GR,MV,KA,LN,OP,CL,LN,OP,NH,OP,LN,CL,LN,OP,GR,OP,MV,IH,MV,LN,OP,MV,GR,CS,GR,MV,LN,MV,LN,CL,LN,CL,MV,LN,KA,MV,MV,GR,KA,MV,OP,CS,MV,OP,LN'
+    .split(',').map(function(code, i){
+      var d = DM[code];
+      return { num:'TP-'+(i+1), name:d.n, team:d.t+' · Podium GP #'+(Math.floor(i/3)+1)+' (P'+((i%3)+1)+')' };
+    });
+
+  var cars11 = ['MCL40','W17','RB22','SF-26','FW48','VCARB 03','AMR26','VF-26','R26','A526','MAC-26'];
+  var tt33 = [];
+  for (var ti = 0; ti < 11; ti++) {
+    var dA = D22[ti*2], dB = D22[ti*2+1];
+    tt33.push({ num:'TT-'+(ti*3+1), name:dA.n, team:dA.t, rc:dA.rc });
+    tt33.push({ num:'TT-'+(ti*3+2), name:cars11[ti], team:dA.t+' · Monoplace' });
+    tt33.push({ num:'TT-'+(ti*3+3), name:dB.n, team:dB.t, rc:dB.rc });
+  }
+
+  var csa23 = D20.map(function(d){ return { num:'CSA-'+d.c, name:d.n, team:d.t }; }).concat([
+    { num:'CSA-AP', name:'Alain Prost', team:'F1 Legend' },
+    { num:'CSA-MH', name:'Mika Häkkinen', team:'F1 Legend' },
+    { num:'CSA-NM', name:'Nigel Mansell', team:'F1 Legend' }
+  ]).sort(function(a,b){ return a.num.localeCompare(b.num); });
+
+  var CHECKLIST_SUBSETS = [
+    { id:'pp-paper', cat:'Base', title:'Paddock Pass (Papier)', badge:'~36 900 ex./c.', badgeCls:'b-gray', meta:'50 cartes (#1–50) · /299 à FoilFractor 1/1', cards:ppBase50 },
+    { id:'pp-chrome', cat:'Base', title:'Paddock Pass Chrome', badge:'~35 400 ex./c.', badgeCls:'b-blue', meta:'25 cartes (#1–22, #37, #38, #43) · Grey /250 excl. Value · Gold Minted (~70 ex.)',
+      cards:seqD(1).concat([{num:'37',name:'Mario Andretti',team:'F1 Legend'},{num:'38',name:'Jackie Stewart',team:'F1 Legend'},{num:'43',name:'Kimi Räikkönen',team:'F1 Legend'}]) },
+    { id:'chrome-black', cat:'Base', title:'Topps Chrome Black', badge:'Chrome SP · ~3 350 ex.', badgeCls:'b-purple', meta:'25 cartes (#51–75) · Base 1:6 exclusif Hobby', cards:cbBase25 },
+    { id:'allen-ginter', cat:'Base', title:'Allen & Ginter', badge:'~81 400 ex./c.', badgeCls:'b-gray', meta:'25 cartes (#76–100) · Teal /299 à Purple 1/1', cards:agBase25 },
+    { id:'cosmic-chrome', cat:'Base', title:'Topps Cosmic Chrome', badge:'~25 400 ex./c.', badgeCls:'b-blue', meta:'50 cartes (#101–150) · 22 pilotes + 28 légendes',
+      cards:seqD(101).concat(mkList('Alain Prost|Ayrton Senna|Damon Hill|David Coulthard|Emerson Fittipaldi|Gerhard Berger|Gilles Villeneuve|Graham Hill|Jack Brabham|Jackie Stewart|Jacques Villeneuve|James Hunt|Jean Alesi|Jody Scheckter|Juan Pablo Montoya|Kimi Räikkönen|Mario Andretti|Mark Webber|Michael Schumacher|Mika Häkkinen|Rubens Barrichello|Stirling Moss|Riccardo Patrese|Nigel Mansell|Martin Brundle|Juan Manuel Fangio|Giancarlo Fisichella|Bruce McLaren', 123)) },
+    { id:'midnight', cat:'Base', title:'Topps Midnight', badge:'Chrome SP · ~3 350 ex.', badgeCls:'b-purple', meta:'25 cartes (#151–175) · Base 1:6 Hobby · Moon Beam (~10 ex.)', cards:seqD(151).concat(mkList('Ayrton Senna|Michael Schumacher|Graham Hill', 173)) },
+    { id:'world-on-wheels', cat:'Base', title:'World on Wheels (1954)', badge:'~81 400 ex./c.', badgeCls:'b-gray', meta:'25 cartes (#176–200) · Style Topps 1954', cards:seqD(176).concat(mkList('Nigel Mansell|Ayrton Senna|Bruce McLaren', 198)) },
+    { id:'resurgence', cat:'Base', title:'Resurgence', badge:'~35 400 ex./c.', badgeCls:'b-blue', meta:'25 cartes (#201–225) · Static, Shock & Lavender /299 excl. Value', cards:seqD(201).concat(mkList('Michael Schumacher|Ayrton Senna|Mika Häkkinen', 223)) },
+
+    { id:'gilded', cat:'Inserts', title:'Gilded Collection (Base /99)', badge:'Excl. Hobby · /99 à 1/1', badgeCls:'b-gold', meta:'25 cartes · 265 exemplaires numérotés / carte',
+      cards:D22.map(function(d){ return {num:'GC-'+d.c,name:d.n,team:d.t,rc:d.rc}; }).concat([{num:'GC-AP',name:'Alain Prost',team:'F1 Legend'},{num:'GC-NM',name:'Nigel Mansell',team:'F1 Legend'},{num:'GC-JS',name:'Jody Scheckter',team:'F1 Legend'}]) },
+    { id:'lunar-legends', cat:'Inserts', title:'Midnight Lunar Legends', badge:'~1 890 ex. (1:12 H / 1:280 V)', badgeCls:'b-purple', meta:'25 cartes · Dusk /75, Moon Beam /49 à Black Light 1/1', cards:seqD(1,'LL-').concat(mkList('Ayrton Senna|Michael Schumacher|Juan Pablo Montoya', 23, 'LL-')) },
+    { id:'voltaic', cat:'Inserts', title:'Resurgence Voltaic', badge:'~11 000 ex.', badgeCls:'b-blue', meta:'25 cartes · 1:6 H / 1:8 V · Parallèles /150 à 1/1', cards:seqD(1,'V-').concat(mkList('Noel León|Gabriele Minì|Roman Bilinski', 23, 'V-', 'F2 / Junior')) },
+    { id:'circuit-breakers', cat:'Inserts', title:'Resurgence Circuit Breakers', badge:'~11 000 ex.', badgeCls:'b-blue', meta:'25 cartes · 1:6 H / 1:8 V · Parallèles /150 à 1/1', cards:seqD(1,'CB-').concat(mkList('Ritomo Miyata|Mari Boya|Alexander Dunne', 23, 'CB-', 'F2 / Junior')) },
+    { id:'launched-into-orbit', cat:'Inserts', title:'Cosmic Launched Into Orbit (Saturne)', badge:'Excl. Hobby · ~1 670 ex.', badgeCls:'b-gold', meta:'25 cartes · 1:12 Hobby · /75 à SuperFractor 1/1', cards:seqD(1,'LIO-').concat(mkList('Rafael Câmara|Nikola Tsolov|Colton Herta', 23, 'LIO-', 'F2')) },
+    { id:'heritage-flashbacks', cat:'Inserts', title:'Heritage F1 Flashbacks (1971)', badge:'~45 200 ex. (1:3 H & V)', badgeCls:'b-gray', meta:'15 cartes historiques rétro 1971', cards:mkList('Mika Häkkinen|Juan Manuel Fangio|Gilles Villeneuve|Ayrton Senna|Michael Schumacher|Kimi Räikkönen|Graham Hill|Lewis Hamilton|Emerson Fittipaldi|Jackie Stewart|Alain Prost|Bruce McLaren|Mario Andretti|James Hunt|Stirling Moss', 1, 'HF1-', 'F1 Flashback') },
+    { id:'late-brakers', cat:'Inserts', title:'Paddock Pass Late Brakers', badge:'~6 800 ex. (1:12 H & V)', badgeCls:'b-gray', meta:'25 cartes · Aucune parallèle', cards:seqD(1,'LB-').concat(mkList('Juan Pablo Montoya|Gilles Villeneuve|Ayrton Senna', 23, 'LB-')) },
+    { id:'risk-takers', cat:'Inserts', title:'Paddock Pass Risk Takers', badge:'~6 800 ex. (1:12 H & V)', badgeCls:'b-gray', meta:'25 cartes · Aucune parallèle', cards:seqD(1,'RT-').concat(mkList('Damon Hill|James Hunt|Michael Schumacher', 23, 'RT-')) },
+    { id:'triumvirates-podiums', cat:'Inserts', title:'Triumvirates — Podiums 2025', badge:'Case Hit SSP · ~29 ex.', badgeCls:'b-gold', meta:'72 cartes (24 podiums × 3) · 1:310 H / 1:3 444 V', cards:tp72 },
+    { id:'triumvirates-teams', cat:'Inserts', title:'Triumvirates — Teams', badge:'Case Hit SSP · ~29 ex.', badgeCls:'b-gold', meta:'33 cartes (11 écuries : 2 pilotes + monoplace) · 1:676 H / 1:7 515 V', cards:tt33 },
+    { id:'nocturnal', cat:'Inserts', title:'Chrome Black Nocturnal', badge:'Case Hit SSP · ~29 ex.', badgeCls:'b-red', meta:'25 cartes · 1:893 H / 1:9 920 V · SuperFractor 1/1', cards:seqD(1,'NOC-').concat(mkList('Sebastián Montoya|Dino Beganovic|Emerson Fittipaldi', 23, 'NOC-', 'F2')) },
+    { id:'retro-vision', cat:'Inserts', title:'Resurgence Retro Vision', badge:'Case Hit SSP · ~29 ex.', badgeCls:'b-red', meta:'25 cartes · 1:893 H / 1:9 920 V · SuperFractor 1/1', cards:seqD(1,'RV-').concat(mkList('Jean Alesi|Mark Webber|Damon Hill', 23, 'RV-')) },
+    { id:'home-track-metal', cat:'Inserts', title:'Home Track — Metallic (Hobby)', badge:'Case Hit SSP · ~32 ex.', badgeCls:'b-red', meta:'22 pilotes (HT-1..22, fond radial métallisé) · 1:720 Hobby · Black 1/1', cards:seqD(1,'HT-') },
+    { id:'home-track-paper', cat:'Inserts', title:'Home Track — Paper Variation', badge:'SP · ~376 ex.', badgeCls:'b-orange', meta:'22 pilotes (HT-1..22 réutilisés, fond papier mat) · 1:144 H / 1:320 V', cards:seqD(1,'HT-') },
+    { id:'the-grail', cat:'Inserts', title:'The Grail 2026 (Pièces finales)', badge:'Graal · 35 à 65 ex.', badgeCls:'b-red', meta:'3 cartes · Quête 9 cartes jusqu’au 1er avril 2027',
+      cards:[{num:'G-2',name:'Lando Norris',team:'McLaren · 50 ex. (1:14 764 H)'},{num:'G-5',name:'Max Verstappen',team:'Red Bull · 65 ex. (1:11 409 H)'},{num:'G-8',name:'Oscar Piastri',team:'McLaren · 35 ex. (1:21 825 H)'}] },
+
+    { id:'auto-pp', cat:'Autographes', title:'Paddock Pass Autographs (PPA)', badge:'Num. /25 à 1/1', badgeCls:'b-purple', meta:'46 signataires (absents : Gasly, Newey, Prost, Stewart)', cards:ppBase50.filter(function(c){ return ['19','29','36','38'].indexOf(c.num) === -1; }) },
+    { id:'auto-cb', cat:'Autographes', title:'Topps Chrome Black Autographs', badge:'Base ~58 ex. + /25 à 1/1', badgeCls:'b-purple', meta:'23 signataires (seul auto avec version base non numérotée)', cards:cbBase25.filter(function(c){ return c.num !== '69' && c.num !== '75'; }) },
+    { id:'auto-ag', cat:'Autographes', title:'Allen & Ginter Autographs', badge:'Num. /25 à Purple 1/1', badgeCls:'b-purple', meta:'11 signataires · Inclut Verstappen « Simply Lovely » 1/1',
+      cards:agBase25.filter(function(c){ return ['76','77','78','79','80','81','84','86','87','89','90'].indexOf(c.num) !== -1; }).map(function(c){ return c.num==='77' ? {num:c.num,name:c.name,team:c.team,extra:'Simply Lovely 1/1'} : c; }) },
+    { id:'auto-gilded', cat:'Autographes', title:'Gilded Autographs (On-Card)', badge:'Excl. Hobby · /25 à 1/1', badgeCls:'b-gold', meta:'24 signataires · On-Card · Max 41 ex./signataire',
+      cards:D22.map(function(d){ return {num:'CGA-'+d.c,name:d.n,team:d.t,rc:d.rc}; }).concat([{num:'CGA-KR',name:'Kimi Räikkönen',team:'F1 Legend'},{num:'CGA-NM',name:'Nigel Mansell',team:'F1 Legend'}]) },
+    { id:'auto-csa', cat:'Autographes', title:'Composite Swatch Autographs', badge:'Excl. Hobby · Auto Relic', badgeCls:'b-gold', meta:'23 signataires · Orange /25 à Gold 1/1', cards:csa23 },
+
+    { id:'relic-ag', cat:'Reliques', title:'Allen & Ginter Relics', badge:'Base ~88 ex. + /50 à 1/1', badgeCls:'b-orange', meta:'28 sujets · 1:206 Hobby · Foil Filigree',
+      cards:D20.map(function(d,i){ return {num:'AGR-'+(i+1),name:d.n,team:d.t}; }).concat(mkList('Kimi Räikkönen|Juan Pablo Montoya|Nigel Mansell|Alain Prost|David Coulthard|Michael Schumacher|Jacques Villeneuve|Mika Häkkinen', 21, 'AGR-')) },
+    { id:'relic-ptl', cat:'Reliques', title:'Push the Limits Relics', badge:'Base ~104 ex. + /99 à 1/1', badgeCls:'b-orange', meta:'28 sujets · 1:175 Hobby',
+      cards:D20.map(function(d,i){ return {num:'PLR-'+(i+1),name:d.n,team:d.t}; }).concat(mkList('Juan Pablo Montoya|Kimi Räikkönen|Nigel Mansell|Alain Prost|Mika Häkkinen|Mark Webber|Jacques Villeneuve|Michael Schumacher', 21, 'PLR-')) },
+    { id:'relic-tc', cat:'Reliques', title:'Top Crop Relics', badge:'Base ~104 ex. + /99 à 1/1', badgeCls:'b-orange', meta:'28 sujets · 1:175 Hobby',
+      cards:D20.map(function(d,i){ return {num:'TCR-'+(i+1),name:d.n,team:d.t}; }).concat(mkList('Jacques Villeneuve|Mika Häkkinen|Kimi Räikkönen|Nigel Mansell|Alain Prost|Michael Schumacher|Mark Webber|Juan Pablo Montoya', 21, 'TCR-')) },
+    { id:'relic-gs', cat:'Reliques', title:'Grand Slam Relics (Jumbo)', badge:'Jumbo · 1:566 H · 9 pilotes', badgeCls:'b-red', meta:'9 vainqueurs de Grand Chelem F1 · Base ~100 ex. + /25 à 1/1',
+      cards:[['GSR-1','Oscar Piastri','McLaren Mastercard F1 Team'],['GSR-2','Max Verstappen','Oracle Red Bull Racing'],['GSR-3','Charles Leclerc','Scuderia Ferrari HP'],['GSR-4','Lewis Hamilton','Scuderia Ferrari HP'],['GSR-5','Fernando Alonso','Aston Martin Aramco F1 Team'],['GSR-6','Michael Schumacher','F1 Legend'],['GSR-7','Mika Häkkinen','F1 Legend'],['GSR-8','Nigel Mansell','F1 Legend'],['GSR-9','Gilles Villeneuve','F1 Legend']].map(function(x){ return {num:x[0],name:x[1],team:x[2]}; }) }
+  ];
+
+  // Remaining tables data
+  var baseSubsetsData = [
+    ['Allen & Ginter (#76–100)','Papier',25,'7 pilotes, 9 légendes, 3 symboles, 4 circuits, 2 animaux','1:1','1:1','~81 400','25 %','1 088'],
+    ['World on Wheels (#176–200)','Papier',25,'22 pilotes 2026 + Mansell, Senna, McLaren','1:1','1:1','~81 400','25 %','1 088'],
+    ['Paddock Pass (#1–50)','Papier',50,'22 pilotes, 11 Team Principals, 17 légendes','~0,89/pk','~0,91/pk','~36 900','24 %','1 088'],
+    ['Paddock Pass Chrome (#1–43 sél.)','Chrome',25,'22 pilotes + Andretti, Stewart, Räikkönen','1:1','1:4','~35 400','57 %','1 727'],
+    ['Resurgence (#201–225)','Chrome',25,'22 pilotes + Schumacher, Senna, Häkkinen','1:1','1:4','~35 400','57 %','1 686'],
+    ['Topps Cosmic Chrome (#101–150)','Chrome',50,'22 pilotes + 28 légendes F1','1:1','1:2','~25 400','39 %','265 (415*)'],
+    ['Topps Chrome Black (#51–75)','Chrome SP',25,'22 pilotes + Räikkönen, D. Hill, Prost','1:6','Aucune','~3 350','100 %','614'],
+    ['Topps Midnight (#151–175)','Chrome SP',25,'22 pilotes + Senna, Schumacher, G. Hill','1:6','Aucune','~3 350','100 %','342']
+  ];
+  var baseOddsData = [
+    ['/299 (partagé)','1:105','1:625','1:53','1:312','289,3 (191,2 H + 98,1 V)','66,1 %'],
+    ['/299 (Lavender Surge · Value)','—','1:212','—','—','289,1 (100 % Value)','0,0 %'],
+    ['/250 (partagé)','1:126','1:747','1:63','1:374','241,4 (159,4 H + 82,1 V)','66,0 %'],
+    ['/250 (Grey & Grey Lava · Value)','—','1:254','—','—','241,3 (100 % Value)','0,0 %'],
+    ['/249 (Aqua Surge)','1:127','1:751','—','—','239,7 (158,1 H + 81,6 V)','66,0 %'],
+    ['/225 (Yellow Surge)','1:140','1:831','—','—','217,2 (143,4 H + 73,8 V)','66,0 %'],
+    ['/199','1:158','1:939','1:79','1:469','192,4 (127,1 H + 65,3 V)','66,1 %'],
+    ['/175 (Green Surge)','1:180','1:1 068','—','—','169,0 (111,6 H + 57,4 V)','66,0 %'],
+    ['/150 (incl. Purple Nebula*)','1:210','1:1 246','1:105','1:623','144,8 (95,6 H + 49,2 V)','66,0 %'],
+    ['/149 (Teal Surge)','1:212','1:1 254','—','—','143,6 (94,7 H + 48,9 V)','66,0 %'],
+    ['/125','1:252','1:1 495','—','—','120,7 (79,7 H + 41,0 V)','66,0 %'],
+    ['/99','1:319','1:1 888','1:159','1:944','95,4 (62,9 H + 32,5 V)','66,0 %'],
+    ['/75','1:421','1:2 493','1:210','1:1 246','72,3 (47,7 H + 24,6 V)','66,0 %'],
+    ['/50','1:631','1:3 740','1:315','1:1 869','48,2 (31,8 H + 16,4 V)','66,0 %'],
+    ['/25','1:1 266','1:7 500','1:631','1:3 740','24,0 (15,9 H + 8,2 V)','66,0 %'],
+    ['/12 (Midnight)','1:2 632','1:15 596','—','—','11,6 (7,6 H + 3,9 V)','66,0 %'],
+    ['/10','1:3 169','1:18 780','1:1 578','1:9 351','9,6 (6,3 H + 3,3 V)','66,0 %'],
+    ['/5','1:6 391','1:37 876','1:3 169','1:18 780','4,76 (3,14 H + 1,62 V)','66,0 %'],
+    ['1/1 (partagé)','1:34 572','1:204 877','1:16 183','1:95 900','0,88 (22/25) · 0,94 (47/50)','66,0 %']
+  ];
+  var baseLaddersData = [
+    ['Paddock Pass Chrome','Grey & Grey Lava /250 (Value), Pink /199, Aqua /150, Green /99, Purple /75, Gold /50, Orange /25, Black /10, Red /5 (Refractor + Lava), SuperFractor 1/1',19,'1 727','Impossible à finir en Hobby seul'],
+    ['Resurgence','Lavender /299 (Value), Aqua /249, Yellow /225, Crimson /199, Green /175, Teal /149, White /125, Blue /99, Purple /75, Gold /50, Orange /25, Pink /10, Red /5, SuperFractor 1/1',14,'1 686','Lavender /299, Static & Shock excl. Value'],
+    ['Allen & Ginter','Teal /299, Aqua /250, Pink /199, Blue /150, Green /99, Gold /50, Orange /25, Black /10, Red /5, Purple 1/1',10,'1 088','Le 1/1 est Purple (violet)'],
+    ['WoW & PP Papier','Teal /299, Purple /250, Pink /199, Blue /150, Green /99, Gold /50, Orange /25, Black /10, Red /5, FoilFractor 1/1',10,'1 088','PP a 50 sujets (cotes 2× plus courtes)'],
+    ['Topps Chrome Black','Refractor /199, Blue /150, Green /99, Purple /75, Gold /50, Orange /25, Rose Gold /10, Red /5, SuperFractor 1/1',9,'614','Base Hobby only, parallèles partagés'],
+    ['Topps Midnight','Morning /125, Twilight /99, Dusk /75, Moonrise /25, Midnight /12, Daybreak /5, Black Light 1/1',7,'342','Palier /12 ; Moon Beam (~10 ex.) Hobby only'],
+    ['Topps Cosmic Chrome','Purple Nebula (/150*), Blue Moon /99, Green /75, Gold /50, Orange /25, Black /10, Red /5, SuperFractor 1/1','7–8','265 (415*)','Échelle serrée ; 28 légendes']
+  ];
+  var baseUnnumData = [
+    ['Moon Beam','Topps Midnight (25)','1:2 008','—','Hobby','~10 ex.','Équivalent /10 (SSP caché)'],
+    ['Gold Minted Refractor','Paddock Pass Chrome (25)','1:288','—','Hobby','~70 ex.','Plus rare qu’un Purple /75'],
+    ['High Voltage Refractor','Resurgence (25)','1:144','—','Hobby','~139 ex.','Plus rare qu’un Blue /150'],
+    ['Purple Nebula Refractor*','Cosmic Chrome (50)','1:105','1:623','H & V','~145 ex.','Cotes calibrées sur /150'],
+    ['White Hole Refractor','Cosmic Chrome (50)','1:36','—','Hobby','~279 ex.','Plus rare qu’un Teal /299'],
+    ['Nucleus Refractor','Cosmic Chrome (50)','1:24','—','Hobby','~418 ex.','Parallèle SP intermédiaire'],
+    ['Cosmic Chrome Refractor','Cosmic Chrome (50)','1:12','—','Hobby','~837 ex.','1 / Hobby Box'],
+    ['Resurgence Prism','Resurgence (25)','1:24','—','Hobby','~837 ex.','1 / 2 Hobby Boxes'],
+    ['Resurgence Refractor','Resurgence (25)','1:12','—','Hobby','~1 670 ex.','1 / Hobby Box'],
+    ['PP Chrome Refractor','Paddock Pass Chrome (25)','1:12','1:80','H & V','~2 440 ex.','1 / HB · 1 / 10 VB'],
+    ['Purple & Yellow Static','Resurgence (25)','—','1:8','Value','~7 660 ex.','1 / Value Box'],
+    ['Sky Blue & Pink Shock','Resurgence (25)','—','1:8','Value','~7 660 ex.','1 / Value Box']
+  ];
+  var brandNumberedData = [
+    { name:'Paddock Pass Papier (Base)', cards:52479, pct:18.24, color:'#2563eb' },
+    { name:'Paddock Pass Chrome (Base)', cards:41662, pct:14.48, color:'#60a5fa' },
+    { name:'Resurgence (Base)', cards:40671, pct:14.13, color:'#f97316' },
+    { name:'World on Wheels (Base)', cards:26270, pct:9.13, color:'#10b981' },
+    { name:'Allen & Ginter (Base)', cards:26270, pct:9.13, color:'#06b6d4' },
+    { name:'Resurgence Inserts (Voltaic + CB)', cards:26034, pct:9.05, color:'#eab308' },
+    { name:'Cosmic Chrome (Base)', cards:20029, pct:6.96, color:'#a855f7' },
+    { name:'Autres Inserts (Gilded, LIO, Lunar...)', cards:14850, pct:5.16, color:'#94a3b8' },
+    { name:'Chrome Black (Base)', cards:14809, pct:5.15, color:'#475569' },
+    { name:'Reliques numérotées (4 sets)', cards:12001, pct:4.17, color:'#ec4899' },
+    { name:'Midnight (Base)', cards:8240, pct:2.86, color:'#1e40af' },
+    { name:'Autographes numérotés (5 sets)', cards:4421, pct:1.54, color:'#e10600' }
+  ];
+  var hiddenHitsData = [
+    { name:'Midnight Base Moon Beam (H)', copies:10, color:'#3b82f6' },
+    { name:'Chrome Black Nocturnal', copies:29, color:'#ec4899' },
+    { name:'Resurgence Retro Vision', copies:29, color:'#ec4899' },
+    { name:'Triumvirates Podiums & Teams', copies:29, color:'#ec4899' },
+    { name:'Home Track — Metallic (H)', copies:32, color:'#ec4899', hi:1 },
+    { name:'The Grail G-8 — Oscar Piastri', copies:35, color:'#e10600' },
+    { name:'The Grail G-2 — Lando Norris', copies:50, color:'#e10600' },
+    { name:'Chrome Black Base Auto', copies:58, color:'#a855f7' },
+    { name:'The Grail G-5 — Max Verstappen', copies:65, color:'#e10600' },
+    { name:'PP Chrome Gold Minted (H)', copies:70, color:'#3b82f6' },
+    { name:'Resurgence High Voltage (H)', copies:139, color:'#3b82f6' },
+    { name:'Cosmic Chrome Purple Nebula*', copies:145, color:'#3b82f6' },
+    { name:'Cosmic Chrome White Hole (H)', copies:279, color:'#3b82f6' },
+    { name:'Home Track — Paper Variation', copies:376, color:'#94a3b8' },
+    { name:'Cosmic Chrome Nucleus (H)', copies:418, color:'#3b82f6' }
+  ];
+  var insertListData = [
+    ['The Grail (3)','1:11 409 à 1:21 825','1:72 975 à 1:127 707','35, 50 ou 65','67,3 %','Aucune parallèle'],
+    ['Chrome Black Nocturnal (25)','1:893','1:9 920','~29','76 %','SuperFractor 1/1 (1:35 104 H / 1:199 023 V)'],
+    ['Resurgence Retro Vision (25)','1:893','1:9 920','~29','76 %','SuperFractor 1/1 (1:35 104 H / 1:199 023 V)'],
+    ['Triumvirates Podiums (72)','1:310','1:3 444','~29','76 %','Aucune (24 podiums 2025)'],
+    ['Triumvirates Teams (33)','1:676','1:7 515','~29','76 %','Aucune (11 écuries × 3)'],
+    ['Home Track — Metallic (22)','1:720','—','~32','100 %','Black 1/1 (1:22 817 Hobby)'],
+    ['Gilded Collection (25)','1:203 (/99)','—','99 (Base /99)','100 %','/99, /75, /50, /25, /10, /5, 1/1 (265)'],
+    ['Home Track — Paper Var. (22)','1:144','1:320','~376','42 %','Aucune (1 / caisse H & V)'],
+    ['Cosmic Launched Into Orbit (25)','1:12','—','~1 670','100 %','/75 à SuperFractor 1/1 (166)'],
+    ['Midnight Lunar Legends (25)','1:12','1:280','~1 890','88 %','Dusk /75, Moon Beam /49, /25, /12, /5, 1/1 (167)'],
+    ['Paddock Pass Late Brakers (25)','1:12','1:12','~6 800','25 %','Aucune'],
+    ['Paddock Pass Risk Takers (25)','1:12','1:12','~6 800','25 %','Aucune'],
+    ['Resurgence Voltaic (25)','1:6','1:8','~11 000','30 %','/150 à SuperFractor 1/1 (540)'],
+    ['Resurgence Circuit Breakers (25)','1:6','1:8','~11 000','30 %','/150 à SuperFractor 1/1 (540)'],
+    ['Heritage F1 Flashbacks (15)','1:3','1:3','~45 200','25 %','Aucune']
+  ];
+  var insertOddsData = [
+    ['/150 (Teal Surge)','—','1:210 H · 1:1 246 V'],
+    ['/125 (White Surge)','—','1:252 H · 1:1 495 V'],
+    ['/99 (Base Gold / Blue Surge)','1:203 H (Gilded)','1:319 H · 1:1 888 V'],
+    ['/75 (Wave / Space Dust / Dusk / Purple)','1:268 H','1:421 H · 1:2 493 V'],
+    ['/50 (Mini-Dia. / Interstellar / Gold)','1:402 H','1:631 H · 1:3 740 V'],
+    ['/49 (Lunar Moon Beam)','—','1:645 H · 1:3 820 V'],
+    ['/25 (RayWave / Galactic / Moonrise / Orange)','1:803 H','1:1 266 H · 1:7 500 V'],
+    ['/12 (Lunar Midnight)','—','1:2 632 H · 1:15 596 V'],
+    ['/10 (Lava / Eclipse / Pink)','1:2 008 H','1:3 169 H · 1:18 780 V'],
+    ['/5 (Electroblack / Red Flare / Daybreak)','1:4 016 H','1:6 391 H · 1:37 876 V'],
+    ['1/1 (SuperFractor / Black Light)','1:20 079 H (25/25)','1:34 572 H · 1:204 877 V (22/25)']
+  ];
+  var grailData = [
+    {code:'G-1',driver:'Lando Norris',set:'Chrome F1 2026',copies:'~35 (Goulot)',odds:'Hobby, Mega, Value'},
+    {code:'G-2',driver:'Lando Norris',set:'Composite F1 2026',copies:'50 (34 H + 16 V)',odds:'1:14 764 H · 1:95 780 V',comp:1},
+    {code:'G-3',driver:'Lando Norris',set:'Finest F1 2026',copies:'65 exact',odds:'1:2 310 Hobby'},
+    {code:'G-4',driver:'Max Verstappen',set:'Chrome F1 2026',copies:'~48 (nom. 50)',odds:'Hobby, Mega, Value'},
+    {code:'G-5',driver:'Max Verstappen',set:'Composite F1 2026',copies:'65 (44 H + 21 V)',odds:'1:11 409 H · 1:72 975 V',comp:1},
+    {code:'G-6',driver:'Max Verstappen',set:'Finest F1 2026',copies:'35 (Goulot)',odds:'1:4 290 Hobby'},
+    {code:'G-7',driver:'Oscar Piastri',set:'Chrome F1 2026',copies:'~60 (nom. 65)',odds:'Hobby, Mega, Value'},
+    {code:'G-8',driver:'Oscar Piastri',set:'Composite F1 2026',copies:'35 (23 H + 12 V · Goulot)',odds:'1:21 825 H · 1:127 707 V',comp:1},
+    {code:'G-9',driver:'Oscar Piastri',set:'Finest F1 2026',copies:'50 exact',odds:'1:3 003 Hobby'}
+  ];
+  var hitsVolumeData = [
+    {name:'Chrome Black Autos (23)',h:1862,v:100,tot:1962,sub:'~85/s.',g:'A'},
+    {name:'Paddock Pass Autos (46)',h:1441,v:157,tot:1598,sub:'~35/s.',g:'A'},
+    {name:'Gilded Autos On-Card (24)',h:895,v:0,tot:895,sub:'~37/s.',g:'A'},
+    {name:'Composite Swatch Autos (23)',h:889,v:0,tot:889,sub:'~39/s.',g:'A'},
+    {name:'Allen & Ginter Autos (11)',h:363,v:41,tot:404,sub:'~37/s.',g:'A'},
+    {name:'Push the Limits Relics (28)',h:7550,v:7,tot:7557,sub:'~270/p.',g:'R'},
+    {name:'Top Crop Relics (28)',h:7504,v:7,tot:7511,sub:'~268/p.',g:'R'},
+    {name:'Allen & Ginter Relics (28)',h:4755,v:5,tot:4760,sub:'~170/p.',g:'R'},
+    {name:'Grand Slam Jumbo Relics (9)',h:1241,v:2,tot:1243,sub:'~138/p.',g:'R'}
+  ];
+  var oneOfOneBarData = [
+    {name:'Parallèles Base (8 sets)',max:250,h:149,v:77,live:226,def:24},
+    {name:'Parallèles Inserts (8 sets)',max:197,h:144,v:38,live:182,def:15},
+    {name:'Autographes (4 sets)',max:104,h:85,v:18,live:103,def:1},
+    {name:'Reliques (4 sets)',max:93,h:93,v:0,live:93,def:0},
+    {name:'Composite Swatch (1 set)',max:23,h:23,v:0,live:23,def:0}
+  ];
+  var autosTableData = [
+    ['Chrome Black Autos (23)','Base (non num.)','1:394','1:28 915','1 274','53','1 327','~58 ex./sign.'],
+    ['','Orange /25','1:1 046','1:51 083','480','30','510','~20–21 / 23'],
+    ['','Red /5','1:5 578','1:127 707','90','12','102','~20–21 / 23'],
+    ['','SuperFractor 1/1','1:27 888','1:306 496','18','5','23','23 / 23'],
+    ['Paddock Pass Autos (46)','Orange /25','1:608','1:15 799','826','97','923','~37 / 46'],
+    ['','Black /10','1:1 287','1:56 759','390','27','417','~42 / 46'],
+    ['','Red /5','1:2 642','1:66 630','190','23','213','~43 / 46'],
+    ['','FoilFractor 1/1','1:14 342','1:153 248','35','10','45','45 / 46 (1 absent)'],
+    ['Gilded Autos (24 · Hobby)','Orange/Gold /25','1:971','—','517 (525*)','0','517–525','21 / 24'],
+    ['','Black/Gold /10','1:2 123','—','236 (240*)','0','236–240','24 / 24*'],
+    ['','Red/Gold /5','1:4 247','—','118 (120*)','0','118–120','24 / 24*'],
+    ['','SuperFractor 1/1','1:21 235','—','24','0','24','24 / 24*'],
+    ['Composite Swatch (23 · H)','Orange /25','1:927','—','542 (550*)','0','542–550','22 / 23'],
+    ['','Black /10','1:2 316','—','217 (220*)','0','217–220','22 / 23'],
+    ['','Red /5','1:4 633','—','108 (110*)','0','108–110','22 / 23'],
+    ['','Gold 1/1','1:22 158','—','23','0','23','23 / 23*'],
+    ['Allen & Ginter Autos (11)','Orange /25','1:2 231','1:90 146','225','17','242','~10 / 11'],
+    ['','Black /10','1:5 906','1:127 707','85','12','97','~10 / 11'],
+    ['','Red /5','1:11 155','1:170 276','45','9','54','11 / 11'],
+    ['','Purple 1/1','1:62 748','1:510 827','8','3','11','11 / 11 (exact)']
+  ];
+  var relicsTableData = [
+    ['Push the Limits (28)','Base','1:175','1:510 827','2 868–2 912','3','~104 ex./pilote'],
+    ['','Green /99','1:212','1:766 240','2 368–2 404','2','~24 / 28 sujets'],
+    ['','Gold /50','1:404','1:1 532 480','1 243–1 261','1','~25 / 28'],
+    ['','Orange /25','1:779','1:1 532 480','644–654','1','~26 / 28'],
+    ['','Black /10 · Red /5 · 1/1 (H)','1:1 888 / 3 775 / 18 201','—','270 / 135 / 28','0','27–28 / 28'],
+    ['Top Crop Relics (28)','Base','1:175','1:510 827','2 868–2 912','3','~104 ex./pilote'],
+    ['','Green /99','1:221','1:766 240','2 271–2 306','2','~23 / 28 sujets'],
+    ['','Gold /50','1:390','1:1 532 480','1 287–1 307','1','~26 / 28'],
+    ['','Orange /25','1:753','1:1 532 480','667–677','1','~27 / 28'],
+    ['','Black /10 · Red /5 · 1/1 (H)','1:1 820 / 3 640 / 18 201','—','280 / 140 / 28','0','28 / 28'],
+    ['Allen & Ginter Relics (28)','Base','1:206','1:766 240','2 437–2 474','2','~88 ex./pilote'],
+    ['','Gold /50 · Orange /25','1:404 / 1:779','1:903 680*','1 261 / 654','~1,7*','~25–26 / 28'],
+    ['','Black /10 · Red /5 · Purple 1/1 (H)','1:1 888 / 3 640 / 18 201','—','270 / 140 / 28','0','27–28 / 28'],
+    ['Grand Slam Relics (9)','Base Jumbo','1:566','1:903 680*','887–900','~1,7*','~100 ex./pilote'],
+    ['','Orange /25 (H)','1:2 548','—','197–200','0','8 / 9 (1 absent)'],
+    ['','Black /10 (H)','1:6 370','—','79–80','0','8 / 9 (1 absent)'],
+    ['','Red /5 (H)','1:12 741','—','39–40','0','8 / 9 (1 absent)'],
+    ['','FoilFractor 1/1 (H)','1:56 625','—','9','0','9 / 9 complet']
+  ];
+  var oneOfOneTableData = [
+    ['Base (25 c. × 6 sets)','A&G, PP Chrome, Resurgence, WoW, CB, Midnight','150','87,1','44,9','132,0 (22/25 × 6)','−18'],
+    ['Base (50 c. × 2 sets)','Paddock Pass Papier, Cosmic Chrome','100','62,0','32,0','94,0 (47/50 × 2)','−6'],
+    ['Inserts partagés (25 c. × 5)','Voltaic, CB, Lunar, Nocturnal, Retro','125','72,2','37,8','110,0 (22/25 × 5)','−15'],
+    ['Inserts Hobby (3 sets)','LIO (25), Gilded (25), Home Track Black (22)','72','72,0','0,0','72,0','0'],
+    ['Autographes partagés (3 sets)','A&G (11), Chrome Black (23), Paddock Pass (46)','80','61,0','18,0','79,0','−1'],
+    ['Autos Hobby (2 sets)','Gilded (24), Composite Swatch (23)','47','46,3 (47*)','0,0','46,3–47,0','0*'],
+    ['Reliques Hobby (4 sets)','PTL (28), Top Crop (28), A&G (28), Grand Slam (9)','93','91,6 (93*)','0,0','91,6–93,0','0*'],
+    ['TOTAL MONDIAL 1/1','25 lignes officielles','667','492–494','132,7','625–627','−40 à −42']
+  ];
+  var simEvents = [
+    {name:'Carte numérotée (toutes, incl. Nebula)',hb:4.451,vb:0.530},
+    {name:'Parallèle Gold /50 ou moins',hb:0.8507,vb:0.0537},
+    {name:'Relique standalone (memorabilia)',hb:0.5032,vb:0.000110},
+    {name:'Autographe (tous types)',hb:0.1303,vb:0.001556},
+    {name:'Case Hit / SSP',hb:0.1000,vb:0.00501},
+    {name:'Grand Slam Jumbo Relic',hb:0.02891,vb:0.000010},
+    {name:'Gilded On-Card Auto (Hobby)',hb:0.02143,vb:0},
+    {name:'Composite Swatch Auto (Hobby)',hb:0.02122,vb:0},
+    {name:'Carte 1/1 (tous subsets)',hb:0.01177,vb:0.000693},
+    {name:'The Grail (G-2, G-5 ou G-8)',hb:0.002414,vb:0.0002558}
+  ];
+  var heatmapData = [
+    ['Gold /50 ou moins',57.29,99.39,100.00,100.00,5.23,88.35],
+    ['Relique',39.54,95.12,99.76,100.00,0.01,0.44],
+    ['Autographe (tous)',12.22,54.24,79.06,95.61,0.16,6.03],
+    ['Case Hit / SSP',9.52,45.12,69.88,90.93,0.50,18.13],
+    ['Grand Slam Relic',2.85,15.94,29.35,50.08,0.00,0.04],
+    ['Gilded Auto (H)',2.12,12.05,22.65,40.17,0.00,0.00],
+    ['Composite Swatch (H)',2.10,11.97,22.52,39.96,0.00,0.00],
+    ['Carte 1/1',1.17,6.82,13.17,24.60,0.07,2.73],
+    ['The Grail',0.24,1.44,2.86,5.63,0.03,1.02]
+  ];
+  var costCompareData = [
+    {name:'Carte numérotée',h:43.81,v:56.60,r:'1,3× FR'},
+    {name:'Gold /50 ou moins',h:229.22,v:558.66,r:'2,4×'},
+    {name:'Relique (memorabilia)',h:387.52,v:272727.27,r:'704×',hi:1},
+    {name:'Autographe (tous)',h:1496.55,v:19280.21,r:'12,9×',hi:1},
+    {name:'Case Hit / SSP',h:1950.00,v:5988.02,r:'3,1×'},
+    {name:'Carte 1/1',h:16567.54,v:43290.04,r:'2,6×'},
+    {name:'The Grail',h:80912.86,v:118577.08,r:'1,5×'}
+  ];
+  var benchVolData = [
+    {name:'2026 Topps Chrome F1 (4 formats)',val:14.80,lbl:'14,80 M',c:'#64748b'},
+    {name:'2026 Topps Composite F1 (H + V)',val:11.68,lbl:'11,68 M',c:'#e10600',hi:1},
+    {name:'2024 Topps Paddock Pass F1',val:6.93,lbl:'6,93 M',c:'#64748b'},
+    {name:'2026 Topps Finest F1 (Hobby)',val:1.50,lbl:'1,50 M',c:'#64748b'},
+    {name:'2026 Chrome Sapphire F1 (Hobby)',val:0.41,lbl:'0,41 M',c:'#64748b'},
+    {name:'2026 Topps Carbon F1 (Hobby)',val:0.06,lbl:'0,06 M',c:'#64748b'}
+  ];
+  var benchBaseData = [
+    {name:'Composite — A&G / WoW Papier',val:81.4,lbl:'81,4k',c:'#f59e0b',hi:1},
+    {name:'Chrome F1 2026 — Base',val:45.0,lbl:'45,0k',c:'#64748b'},
+    {name:'Paddock Pass 2024 — Papier',val:43.8,lbl:'43,8k',c:'#64748b'},
+    {name:'Composite — Cosmic Chrome',val:25.4,lbl:'25,4k',c:'#3b82f6',hi:1},
+    {name:'Finest F1 2026 — Common',val:8.6,lbl:'8,6k',c:'#64748b'},
+    {name:'Paddock Pass 2024 — Chrome',val:6.2,lbl:'6,2k',c:'#64748b'},
+    {name:'Composite — Chrome Black / Mid.',val:3.35,lbl:'3,35k',c:'#ec4899',hi:1},
+    {name:'Sapphire F1 2026 — Base',val:1.65,lbl:'1,65k',c:'#64748b'},
+    {name:'Carbon F1 2026 — Base',val:0.45,lbl:'0,45k',c:'#64748b'}
+  ];
+  var benchmarkTableData = [
+    ['2026 Topps Chrome F1','Oct. 2026','Hobby, FDI, Value, Mega','~14,80 M','~54 504','~45 000','~1,02 (gar.)','1/763 (base)','N/D',0],
+    ['2026 Topps Composite F1','Déc. 2026','Hobby, Value','~11,68 M','~41 831–42 469','81,4k / 25,4k / 3,35k','0,130 (1/7,7)','1/85','179,99 $ (195 €)',1],
+    ['2024 Topps Paddock Pass','Déc. 2024','Hobby, Blaster, Fat Pack','~6,93 M','~15 312','~44–55k Pap. / ~6,2k Chr.','~0,33*','1/152 Chr.','N/D',0],
+    ['2026 Topps Finest F1','Nov. 2026','Hobby','~1,50 M','~25 025','8,6k / 1,5k / 500 / 42','0,32','1/37','N/D',0],
+    ['2026 Chrome Sapphire F1','Nov. 2026','Hobby','~0,41 M','~12 771','~1 530–1 780','1,01 (gar.)','1/40–41','N/D',0],
+    ['2026 Topps Carbon F1','Déc. 2026','Hobby','~0,061 M','~12 280','~447','1,18 (gar.)','1/33','1 299,99 $',0]
+  ];
+
+  // --- 3. LIGHTBOX & HERO FAN ---
+  function openLightbox(id) {
+    var p = photoById[id];
+    if (!p) return;
+    el('lbImgWrap').innerHTML = '<img src="' + p.url + '" alt="' + esc(p.driver) + '">';
+    var img = el('lbImgWrap').querySelector('img');
+    img.onerror = function() { el('lbImgWrap').innerHTML = '<div class="img-fallback"><strong>' + esc(p.driver) + '</strong><br>Image .avif indisponible hors ligne</div>'; };
+    el('lbInfo').innerHTML =
+      '<div><span class="badge ' + p.badgeCls + '">' + esc(p.tier) + '</span></div>' +
+      '<h3 style="font-size:21px">' + esc(p.driver) + '</h3>' +
+      '<div style="color:var(--text-muted);font-size:13.5px">' + esc(p.subset) + '</div>' +
+      '<p style="font-size:13px;color:var(--text-muted)">' + esc(p.note) + '</p>' +
+      '<div class="lightbox-kv"><span>Catégorie</span><span>' + esc(p.cat) + '</span><span>Cotes</span><span>' + esc(p.odds) + '</span><span>Tirage</span><span>' + esc(p.run) + '</span></div>';
+    el('lightbox').classList.add('open');
+  }
+  function closeLightbox() { el('lightbox').classList.remove('open'); }
+  el('lightboxClose').addEventListener('click', closeLightbox);
+  el('lightbox').addEventListener('click', function(e){ if (e.target === this) closeLightbox(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLightbox(); });
+
+  el('heroFan').innerHTML = ['verstappen-csa-1o1','lindblad-gilded-1o1','hamilton-gsr-1o1'].map(function(id) {
+    var p = photoById[id];
+    return '<div class="hero-fan-card" data-photo="' + id + '"><img src="' + p.url + '" alt="' + esc(p.driver) + '"><div class="hero-fan-lbl">' + esc(p.driver) + '</div><div class="hero-fan-sub">' + esc(p.tier) + '</div></div>';
+  }).join('');
+  el('heroFan').addEventListener('click', function(e) {
+    var c = e.target.closest('[data-photo]');
+    if (c) openLightbox(c.getAttribute('data-photo'));
+  });
+
+  // --- 4. INTERACTIVE CHECKLIST ENGINE ---
+  var STORAGE_KEY = 'topps_f1_composite_2026_checklist_v2';
+  var clState = { owned: {}, notes: {} };
+  var clActiveCat = 'Toutes';
+  var clOpenSubsets = { 'pp-paper': true };
+
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('topps_f1_composite_2026_checklist_v1');
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.owned) {
+        Object.keys(parsed.owned).forEach(function(k){ clState.owned[k.replace('::','__')] = 1; });
+      }
+      if (parsed && parsed.notes) {
+        Object.keys(parsed.notes).forEach(function(k){ clState.notes[k.replace('::','__')] = parsed.notes[k]; });
+      }
+    }
+  } catch (e) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(clState)); } catch (e) {}
+  }
+
+  function updateChecklistStats() {
+    var cats = { Base:[0,0], Inserts:[0,0], Autographes:[0,0], Reliques:[0,0] };
+    var totalOwned = 0, totalAll = 0;
+    CHECKLIST_SUBSETS.forEach(function(sub) {
+      var subOwned = 0;
+      sub.cards.forEach(function(c) {
+        totalAll++;
+        cats[sub.cat][1]++;
+        if (clState.owned[sub.id + '__' + c.num]) { totalOwned++; subOwned++; cats[sub.cat][0]++; }
+      });
+      var cntEl = el('cnt_' + sub.id), barEl = el('bar_' + sub.id);
+      if (cntEl) cntEl.textContent = subOwned + ' / ' + sub.cards.length;
+      if (barEl) barEl.style.width = (subOwned / sub.cards.length * 100).toFixed(1) + '%';
+    });
+    var pct = totalAll ? (totalOwned / totalAll * 100) : 0;
+    el('clTotalOwned').textContent = totalOwned;
+    el('clTotalPct').textContent = fmtDec(pct, 1) + ' % complété';
+    el('clGlobalBar').style.width = pct.toFixed(2) + '%';
+    el('navClCount').textContent = totalOwned;
+    el('heroClCount').textContent = totalOwned;
+
+    el('clCatGrid').innerHTML = Object.keys(cats).map(function(cat) {
+      var ow = cats[cat][0], tot = cats[cat][1], cp = tot ? (ow/tot*100) : 0;
+      return '<button type="button" class="cl-cat-card' + (clActiveCat === cat ? ' active' : '') + '" data-clcat="' + cat + '">' +
+        '<div class="cl-cat-name">' + cat + '</div>' +
+        '<div class="cl-cat-val">' + ow + ' <span style="font-size:12.5px;color:var(--text-muted);font-weight:500">/ ' + tot + '</span></div>' +
+        '<div class="cl-mini-bar"><div class="cl-mini-fill" style="width:' + cp.toFixed(1) + '%"></div></div></button>';
+    }).join('');
+
+    var sel = el('clSubsetSelect');
+    var prev = sel.value || 'all';
+    sel.innerHTML = '<option value="all">Tous les sous-sets (32 · 862 cartes)</option>' +
+      CHECKLIST_SUBSETS.map(function(sub) {
+        var ow = sub.cards.reduce(function(a, c){ return a + (clState.owned[sub.id + '__' + c.num] ? 1 : 0); }, 0);
+        return '<option value="' + sub.id + '">[' + sub.cat + '] ' + esc(sub.title) + ' (' + ow + '/' + sub.cards.length + ')</option>';
+      }).join('');
+    sel.value = prev;
+  }
+
+  function renderChecklist() {
+    var q = (el('clSearch').value || '').trim().toLowerCase();
+    var subF = el('clSubsetSelect').value || 'all';
+    var stF = el('clStatusSelect').value || 'all';
+    var autoOpen = q.length > 0 || subF !== 'all' || stF !== 'all';
+    var visCards = 0, visSubs = 0, html = '';
+
+    CHECKLIST_SUBSETS.forEach(function(sub) {
+      if (clActiveCat !== 'Toutes' && sub.cat !== clActiveCat) return;
+      if (subF !== 'all' && sub.id !== subF) return;
+
+      var list = sub.cards.filter(function(c) {
+        var k = sub.id + '__' + c.num;
+        var ow = !!clState.owned[k];
+        if (stF === 'owned' && !ow) return false;
+        if (stF === 'missing' && ow) return false;
+        if (!q) return true;
+        var hay = (c.num + ' ' + c.name + ' ' + c.team + ' ' + sub.title + (c.rc ? ' rc rookie' : '') + ' ' + (c.extra || '') + ' ' + (clState.notes[k] || '')).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      if (!list.length) return;
+      visSubs++; visCards += list.length;
+
+      var subOw = sub.cards.reduce(function(a, c){ return a + (clState.owned[sub.id + '__' + c.num] ? 1 : 0); }, 0);
+      var subPct = (subOw / sub.cards.length * 100).toFixed(1);
+      var isOpen = autoOpen || !!clOpenSubsets[sub.id];
+
+      var rows = list.map(function(c) {
+        var k = sub.id + '__' + c.num;
+        var ow = !!clState.owned[k];
+        var note = clState.notes[k] || '';
+        var pId = photoByClKey[k];
+        return '<div class="cl-card-row' + (ow ? ' owned' : '') + '" id="row_' + k + '" data-key="' + k + '">' +
+          '<input type="checkbox" class="cl-chk" data-key="' + k + '"' + (ow ? ' checked' : '') + '>' +
+          '<span class="cl-num">#' + esc(c.num) + '</span>' +
+          '<div class="cl-subj-wrap" data-toggle="' + k + '">' +
+            '<div class="cl-subj"><span>' + esc(c.name) + '</span>' +
+              (c.rc ? '<span class="badge b-red" style="font-size:9.5px;padding:1px 5px">RC</span>' : '') +
+              (c.extra ? '<span class="badge b-purple" style="font-size:9.5px;padding:1px 5px">' + esc(c.extra) + '</span>' : '') +
+            '</div><div class="cl-team">' + esc(c.team) + '</div>' +
+          '</div>' +
+          '<div class="cl-note-wrap">' +
+            '<input type="text" class="cl-note" data-notekey="' + k + '" placeholder="Parallèle..." value="' + esc(note) + '">' +
+            (pId ? '<button type="button" class="cl-cam-btn" data-photo="' + pId + '" title="Voir la photo">&#128247;</button>' : '') +
+          '</div></div>';
+      }).join('');
+
+      html += '<div class="cl-subset' + (isOpen ? ' open' : '') + '" id="sub_' + sub.id + '">' +
+        '<div class="cl-subset-head" data-subhead="' + sub.id + '">' +
+          '<span class="cl-chevron">&#9654;</span>' +
+          '<div><div class="cl-sub-title"><span>' + esc(sub.title) + '</span><span class="badge ' + sub.badgeCls + '">' + esc(sub.badge) + '</span><span class="badge b-gray">' + sub.cat + '</span></div>' +
+            '<div class="cl-sub-meta">' + esc(sub.meta) + '</div></div>' +
+          '<div class="cl-sub-prog"><div class="cl-sub-pbar"><div class="cl-sub-pfill" id="bar_' + sub.id + '" style="width:' + subPct + '%"></div></div><span id="cnt_' + sub.id + '">' + subOw + ' / ' + sub.cards.length + '</span></div>' +
+          '<div class="cl-sub-btns"><button type="button" class="cl-mini-btn" data-checkall="' + sub.id + '">Tout cocher</button><button type="button" class="cl-mini-btn" data-uncheckall="' + sub.id + '">Vider</button></div>' +
+        '</div><div class="cl-subset-body"><div class="cl-cards-grid">' + rows + '</div></div></div>';
+    });
+
+    el('clSubsetList').innerHTML = html || '<div class="cl-empty">Aucune carte ne correspond aux filtres.</div>';
+    el('clFilterSummary').textContent = 'Affichage de ' + visCards + ' carte' + (visCards > 1 ? 's' : '') + ' sur ' + visSubs + ' sous-set' + (visSubs > 1 ? 's' : '') + (clActiveCat !== 'Toutes' ? ' · ' + clActiveCat : '');
+    updateChecklistStats();
+  }
+
+  function setCardOwned(k, owned) {
+    if (owned) clState.owned[k] = 1; else delete clState.owned[k];
+    saveState();
+    var row = el('row_' + k);
+    if (row) {
+      row.classList.toggle('owned', !!owned);
+      var cb = row.querySelector('.cl-chk');
+      if (cb) cb.checked = !!owned;
+    }
+    updateChecklistStats();
+    if (el('clStatusSelect').value !== 'all') renderChecklist();
+  }
+
+  el('clCatGrid').addEventListener('click', function(e) {
+    var b = e.target.closest('[data-clcat]');
+    if (!b) return;
+    var cat = b.getAttribute('data-clcat');
+    clActiveCat = (clActiveCat === cat) ? 'Toutes' : cat;
+    el('clSubsetSelect').value = 'all';
+    renderChecklist();
+  });
+
+  el('clSubsetList').addEventListener('click', function(e) {
+    var cam = e.target.closest('[data-photo]');
+    if (cam) { e.stopPropagation(); openLightbox(cam.getAttribute('data-photo')); return; }
+    var ca = e.target.closest('[data-checkall]');
+    if (ca) {
+      e.stopPropagation();
+      var s1 = CHECKLIST_SUBSETS.find(function(x){ return x.id === ca.getAttribute('data-checkall'); });
+      if (s1) { s1.cards.forEach(function(c){ clState.owned[s1.id + '__' + c.num] = 1; }); saveState(); renderChecklist(); }
+      return;
+    }
+    var ua = e.target.closest('[data-uncheckall]');
+    if (ua) {
+      e.stopPropagation();
+      var s2 = CHECKLIST_SUBSETS.find(function(x){ return x.id === ua.getAttribute('data-uncheckall'); });
+      if (s2) { s2.cards.forEach(function(c){ delete clState.owned[s2.id + '__' + c.num]; }); saveState(); renderChecklist(); }
+      return;
+    }
+    var head = e.target.closest('[data-subhead]');
+    if (head) {
+      var sid = head.getAttribute('data-subhead');
+      clOpenSubsets[sid] = !clOpenSubsets[sid];
+      var box = el('sub_' + sid);
+      if (box) box.classList.toggle('open', clOpenSubsets[sid]);
+      return;
+    }
+    var tog = e.target.closest('[data-toggle]');
+    if (tog) {
+      var k = tog.getAttribute('data-toggle');
+      setCardOwned(k, !clState.owned[k]);
+    }
+  });
+
+  el('clSubsetList').addEventListener('change', function(e) {
+    if (e.target.classList.contains('cl-chk')) {
+      setCardOwned(e.target.getAttribute('data-key'), e.target.checked);
+    }
+  });
+
+  el('clSubsetList').addEventListener('input', function(e) {
+    if (e.target.classList.contains('cl-note')) {
+      var k = e.target.getAttribute('data-notekey');
+      var v = e.target.value.trim();
+      if (v) { clState.notes[k] = v; if (!clState.owned[k]) setCardOwned(k, true); }
+      else delete clState.notes[k];
+      saveState();
+    }
+  });
+
+  el('clSearch').addEventListener('input', renderChecklist);
+  el('clSubsetSelect').addEventListener('change', renderChecklist);
+  el('clStatusSelect').addEventListener('change', renderChecklist);
+  el('clResetFiltersBtn').addEventListener('click', function() {
+    clActiveCat = 'Toutes'; el('clSearch').value = ''; el('clSubsetSelect').value = 'all'; el('clStatusSelect').value = 'all'; renderChecklist();
+  });
+  el('clExpandAllBtn').addEventListener('click', function() {
+    CHECKLIST_SUBSETS.forEach(function(s){ clOpenSubsets[s.id] = true; });
+    document.querySelectorAll('.cl-subset').forEach(function(n){ n.classList.add('open'); });
+  });
+  el('clCollapseAllBtn').addEventListener('click', function() {
+    clOpenSubsets = {};
+    document.querySelectorAll('.cl-subset').forEach(function(n){ n.classList.remove('open'); });
+  });
+  el('clExportJsonBtn').addEventListener('click', function() {
+    var blob = new Blob([JSON.stringify({ set:'2026 Topps Composite Formula 1', exportedAt:new Date().toISOString(), owned:clState.owned, notes:clState.notes }, null, 2)], { type:'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'checklist-topps-f1-composite-2026.json'; a.click();
+  });
+  el('clImportJsonBtn').addEventListener('click', function(){ el('clImportFile').click(); });
+  el('clImportFile').addEventListener('change', function(e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function() {
+      try {
+        var d = JSON.parse(r.result);
+        clState = { owned:{}, notes:{} };
+        if (d.owned) Object.keys(d.owned).forEach(function(k){ clState.owned[k.replace('::','__')] = 1; });
+        if (d.notes) Object.keys(d.notes).forEach(function(k){ clState.notes[k.replace('::','__')] = d.notes[k]; });
+        saveState(); renderChecklist();
+      } catch (err) { alert('Fichier JSON invalide.'); }
+      e.target.value = '';
+    };
+    r.readAsText(f);
+  });
+  el('clExportCsvBtn').addEventListener('click', function() {
+    var lines = ['Categorie;Sous-set;Numero;Sujet;Equipe;Rookie;Note'];
+    CHECKLIST_SUBSETS.forEach(function(sub) {
+      sub.cards.forEach(function(c) {
+        var k = sub.id + '__' + c.num;
+        if (clState.owned[k]) return;
+        lines.push([sub.cat, sub.title, c.num, c.name, c.team, c.rc?'RC':'', clState.notes[k]||''].map(function(v){ return '"' + String(v).replace(/"/g,'""') + '"'; }).join(';'));
+      });
+    });
+    var blob = new Blob(['\uFEFF' + lines.join('\n')], { type:'text/csv;charset=utf-8;' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'manquantes-topps-f1-composite-2026.csv'; a.click();
+  });
+  el('clClearAllBtn').addEventListener('click', function() {
+    if (!confirm('Décocher toutes les cartes et effacer toutes les notes ?')) return;
+    clState = { owned:{}, notes:{} }; saveState(); renderChecklist();
+  });
+
+  // --- 5. GALLERY ---
+  var galCat = 'Toutes';
+  function renderGallery() {
+    var cats = ['Toutes','Base','Parallèles','Inserts','Autographes /10–/5','Autographes 1/1','Reliques 1/1'];
+    el('galleryFilters').innerHTML = cats.map(function(c) {
+      var cnt = c === 'Toutes' ? galleryPhotos.length : galleryPhotos.filter(function(p){ return p.cat === c; }).length;
+      return '<button type="button" class="filter-btn' + (c === galCat ? ' active' : '') + '" data-gcat="' + esc(c) + '">' + esc(c) + ' (' + cnt + ')</button>';
+    }).join('');
+    var items = galCat === 'Toutes' ? galleryPhotos : galleryPhotos.filter(function(p){ return p.cat === galCat; });
+    el('galleryGrid').innerHTML = items.map(function(p) {
+      return '<article class="card-tile" data-photo="' + p.id + '">' +
+        '<div class="card-img-box"><span class="card-tier-tag badge ' + p.badgeCls + '">' + esc(p.tier) + '</span>' +
+        '<img src="' + p.url + '" alt="' + esc(p.driver) + '" loading="lazy"></div>' +
+        '<div class="card-meta"><div class="card-driver">' + esc(p.driver) + '</div><div class="card-subset">' + esc(p.subset) + '</div>' +
+        '<div class="card-stats"><span>' + esc(p.odds) + '</span><strong>' + esc(p.run.split('(')[0].trim()) + '</strong></div></div></article>';
+    }).join('');
+    el('galleryGrid').querySelectorAll('img').forEach(function(img) {
+      img.onerror = function() {
+        var box = img.parentElement; var alt = img.alt; img.remove();
+        var d = document.createElement('div'); d.className = 'img-fallback'; d.innerHTML = '<strong>' + esc(alt) + '</strong><br>Visuel .avif non chargé';
+        box.appendChild(d);
+      };
+    });
+  }
+  el('galleryFilters').addEventListener('click', function(e) {
+    var b = e.target.closest('[data-gcat]'); if (!b) return;
+    galCat = b.getAttribute('data-gcat'); renderGallery();
+  });
+  el('galleryGrid').addEventListener('click', function(e) {
+    var c = e.target.closest('[data-photo]'); if (c) openLightbox(c.getAttribute('data-photo'));
+  });
+
+  // --- 6. CHARTS, PYRAMID & SIMULATOR ---
+  function renderDonut(svgId, legId, data, topTxt, subTxt) {
+    var total = data.reduce(function(s, d){ return s + d.cards; }, 0);
+    var cx = 105, cy = 105, rO = 96, rI = 56, a0 = -Math.PI/2, paths = '';
+    data.forEach(function(d) {
+      var ang = (d.cards / total) * Math.PI * 2, a1 = a0 + ang, lg = ang > Math.PI ? 1 : 0;
+      paths += '<path d="M ' + (cx+rO*Math.cos(a0)).toFixed(1) + ' ' + (cy+rO*Math.sin(a0)).toFixed(1) +
+        ' A ' + rO + ' ' + rO + ' 0 ' + lg + ' 1 ' + (cx+rO*Math.cos(a1)).toFixed(1) + ' ' + (cy+rO*Math.sin(a1)).toFixed(1) +
+        ' L ' + (cx+rI*Math.cos(a1)).toFixed(1) + ' ' + (cy+rI*Math.sin(a1)).toFixed(1) +
+        ' A ' + rI + ' ' + rI + ' 0 ' + lg + ' 0 ' + (cx+rI*Math.cos(a0)).toFixed(1) + ' ' + (cy+rI*Math.sin(a0)).toFixed(1) +
+        ' Z" fill="' + d.color + '" stroke="var(--surface)" stroke-width="1.4"><title>' + esc(d.name) + ' : ' + fmtInt(d.cards) + '</title></path>';
+      a0 = a1;
+    });
+    el(svgId).innerHTML = '<svg viewBox="0 0 210 210" style="width:210px;height:210px;display:block;">' + paths +
+      '<text x="105" y="102" text-anchor="middle" fill="var(--text)" font-weight="800" font-size="20">' + topTxt + '</text>' +
+      '<text x="105" y="120" text-anchor="middle" fill="var(--text-muted)" font-size="11">' + subTxt + '</text></svg>';
+    el(legId).innerHTML = data.map(function(d) {
+      return '<div class="legend-item"><span class="swatch" style="background:' + d.color + '"></span><span>' + esc(d.name) + '</span>' +
+        '<span style="color:var(--text-dim);font-size:11px">' + (d.cards >= 1e6 ? fmtDec(d.cards/1e6,2)+' M' : fmtInt(d.cards)) + '</span><strong>' + fmtDec(d.pct,2) + ' %</strong></div>';
+    }).join('');
+  }
+
+  function renderAsymmetry() {
+    el('asymmetryBars').innerHTML = asymmetryData.map(function(d) {
+      var vW = Math.max(0.8, d.v), hW = 100 - vW;
+      return '<div class="bar-stack-row"><div class="bar-stack-label">' + d.label + '</div>' +
+        '<div class="bar-track"><div class="bar-ref-mid"></div>' +
+        '<div class="bar-seg-h" style="width:' + hW.toFixed(2) + '%">' + fmtDec(d.h,1) + ' %</div>' +
+        '<div class="bar-seg-v" style="width:' + vW.toFixed(2) + '%">' + (d.v >= 16 ? fmtDec(d.v,1)+' %' : '') + '</div></div>' +
+        '<div class="num" style="font-size:11px;font-weight:700;color:var(--value)">' + (d.v < 16 ? fmtDec(d.v,1)+' %' : '') + '</div></div>';
+    }).join('');
+  }
+
+  function selectTier(idx) {
+    pyramidData.forEach(function(_, i) {
+      var r = el('pyrRow_' + i), p = el('pyrPoly_' + i);
+      if (r) r.classList.toggle('active', i === idx);
+      if (p) p.setAttribute('stroke-width', i === idx ? '2.5' : '1.2');
+    });
+    var d = pyramidData[idx];
+    el('pyramidDetail').innerHTML =
+      '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:5px;">' +
+        '<div><span class="badge" style="background:' + d.color + ';color:' + d.fg + ';margin-right:7px">' + d.t + '</span><strong>' + d.name + '</strong></div>' +
+        '<div style="font-size:12px;color:var(--text-muted)">Part : <strong style="color:var(--text)">' + fmtDec(d.pct,4) + ' %</strong> · Cumul : <strong style="color:var(--text)">' + fmtDec(d.cum,4) + ' %</strong></div>' +
+      '</div><div style="color:var(--text-muted);margin-bottom:6px"><strong>Exemples :</strong> ' + d.ex + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;">' +
+        '<span>Tirage/c. : <strong>' + d.perCard + '</strong></span>' +
+        '<span>Hobby : <strong style="color:var(--hobby)">' + fmtInt(d.h) + '</strong> (' + d.hBox + ')</span>' +
+        '<span>Value : <strong style="color:var(--value)">' + fmtInt(d.v) + '</strong> (' + d.vBox + ')</span>' +
+        '<span>Total : <strong>' + fmtInt(d.tot) + '</strong></span></div>';
+  }
+
+  function renderPyramid() {
+    var totalH = 416, rowH = 38, pitch = 42, cx = 170, topW = 44, botW = 324;
+    var wAt = function(y){ return topW + (botW - topW) * (y / totalH); };
+    var svgH = '', rowsH = '';
+    pyramidData.forEach(function(d, i) {
+      var y0 = i*pitch, y1 = y0+rowH, wt = wAt(y0), wb = wAt(y1);
+      var pts = (cx-wt/2).toFixed(1)+','+y0+' '+(cx+wt/2).toFixed(1)+','+y0+' '+(cx+wb/2).toFixed(1)+','+y1+' '+(cx-wb/2).toFixed(1)+','+y1;
+      svgH += '<g data-tier="' + i + '" style="cursor:pointer"><polygon id="pyrPoly_' + i + '" points="' + pts + '" fill="' + d.color + '" stroke="var(--surface)" stroke-width="1.2"/>' +
+        '<text x="' + cx + '" y="' + (y0+rowH/2+4) + '" text-anchor="middle" fill="' + d.fg + '" font-size="10.5" font-weight="700">' + d.short + '</text></g>';
+      rowsH += '<div id="pyrRow_' + i + '" data-tier="' + i + '" class="pyr-row' + (d.hi ? ' t05' : '') + '">' +
+        '<span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="width:4px;height:20px;border-radius:2px;background:' + d.color + ';flex-shrink:0"></span><strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + d.t + ' · ' + d.name.split('—')[0] + '</strong></span>' +
+        '<span class="num" style="color:var(--text-muted)">' + d.perCard + '</span>' +
+        '<span class="num pyr-hide-sm">' + fmtInt(d.tot) + '</span>' +
+        '<span class="num"><strong>' + (d.pct < 0.1 ? fmtDec(d.pct,4) : fmtDec(d.pct,2)) + ' %</strong></span>' +
+        '<span class="num pyr-hide-sm" style="color:var(--text-muted)">' + d.hBox.split(' ')[0] + '</span></div>';
+    });
+    el('pyramidSvg').innerHTML = svgH;
+    el('pyramidRows').innerHTML = rowsH;
+    var onPick = function(e){ var g = e.target.closest('[data-tier]'); if (g) selectTier(parseInt(g.getAttribute('data-tier'), 10)); };
+    el('pyramidSvg').addEventListener('click', onPick);
+    el('pyramidSvg').addEventListener('mouseover', onPick);
+    el('pyramidRows').addEventListener('click', onPick);
+    el('pyramidRows').addEventListener('mouseover', onPick);
+    selectTier(4);
+
+    el('pyramidFullTable').innerHTML = pyramidData.map(function(d) {
+      return '<tr class="' + (d.hi ? 'row-highlight' : '') + '"><td><span class="badge" style="background:' + d.color + ';color:' + d.fg + '">' + d.t + '</span></td>' +
+        '<td><strong>' + d.name + '</strong><div style="font-size:11px;color:var(--text-muted)">' + d.ex + '</div></td>' +
+        '<td class="center"><strong>' + d.perCard + '</strong></td><td class="num">' + fmtInt(d.h) + '</td><td class="num">' + fmtInt(d.v) + '</td>' +
+        '<td class="num"><strong>' + fmtInt(d.tot) + '</strong></td><td class="num">' + fmtDec(d.pct,4) + ' %</td><td class="num">' + fmtDec(d.cum,4) + ' %</td>' +
+        '<td class="num">' + d.hBox + '</td><td class="num">' + d.vBox + '</td></tr>';
+    }).join('');
+  }
+
+  function renderHiddenHits() {
+    var minL = Math.log10(5), maxL = Math.log10(600);
+    var pct = function(v){ return ((Math.log10(Math.max(5, Math.min(600, v))) - minL) / (maxL - minL)) * 100; };
+    var refs = [10, 50, 150, 299];
+    var rLines = refs.map(function(r){ return '<div style="position:absolute;left:' + pct(r).toFixed(1) + '%;top:0;bottom:0;border-left:1px dashed var(--border-strong)"></div>'; }).join('');
+    var head = '<div class="h-bar-row" style="border-bottom:1px solid var(--border-strong);font-size:10.5px;color:var(--text-dim);"><div>Carte non numérotée</div><div style="position:relative;height:14px">' +
+      refs.map(function(r){ return '<span style="position:absolute;left:' + pct(r).toFixed(1) + '%;transform:translateX(-50%);font-weight:700">/' + r + '</span>'; }).join('') +
+      '</div><div class="num">Tirage</div></div>';
+    el('hiddenHitsChart').innerHTML = head + hiddenHitsData.map(function(d) {
+      return '<div class="h-bar-row"><div style="font-weight:' + (d.hi ? 700 : 500) + '">' + d.name + '</div>' +
+        '<div class="h-bar-track">' + rLines + '<div class="h-bar-fill" style="width:' + pct(d.copies).toFixed(1) + '%;background:' + d.color + ';position:relative;z-index:2"></div></div>' +
+        '<div class="num"><strong>~' + d.copies + ' ex.</strong></div></div>';
+    }).join('');
+  }
+
+  function renderGrail() {
+    el('grailCardsGrid').innerHTML = grailData.map(function(g) {
+      return '<div class="grail-card' + (g.comp ? ' composite' : '') + '">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><span class="grail-code">' + g.code + '</span><span class="badge ' + (g.comp ? 'b-gold' : 'b-gray') + '">' + g.set + '</span></div>' +
+        '<div style="font-weight:700;font-size:14.5px">' + g.driver + '</div>' +
+        '<div style="font-size:12px;color:var(--text-muted);margin:3px 0">Tirage : <strong style="color:var(--text)">' + g.copies + '</strong></div>' +
+        '<div style="font-size:11px;color:var(--text-dim)">' + g.odds + '</div></div>';
+    }).join('');
+  }
+
+  function renderHitsAndOneOfOnes() {
+    el('hitsVolumeChart').innerHTML = hitsVolumeData.map(function(d) {
+      return '<div class="h-bar-row" style="grid-template-columns:195px 1fr 105px"><div>' + d.name + '</div>' +
+        '<div class="bar-track" style="height:15px"><div style="width:' + (d.h/8000*100).toFixed(2) + '%;background:' + (d.g==='A'?'var(--hobby)':'var(--cyan)') + '"></div>' +
+        (d.v > 0 ? '<div style="width:' + Math.max(0.6, d.v/8000*100).toFixed(2) + '%;background:var(--value)"></div>' : '') + '</div>' +
+        '<div class="num"><strong>' + fmtInt(d.tot) + '</strong> <span style="font-size:10.5px;color:var(--text-dim)">' + d.sub + '</span></div></div>';
+    }).join('');
+
+    el('oneOfOneChart').innerHTML = oneOfOneBarData.map(function(d) {
+      var mW = d.max/260*100, hW = d.h/260*100, vW = d.v/260*100, dW = d.def/260*100;
+      return '<div class="h-bar-row" style="grid-template-columns:180px 1fr 94px"><div>' + d.name + '</div>' +
+        '<div class="h-bar-track" style="height:20px;background:transparent">' +
+          '<div style="position:absolute;left:0;top:2px;bottom:2px;width:' + mW.toFixed(1) + '%;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:3px"></div>' +
+          '<div style="position:absolute;left:0;top:2px;bottom:2px;width:' + hW.toFixed(1) + '%;background:var(--hobby);border-radius:3px 0 0 3px"></div>' +
+          (d.v > 0 ? '<div style="position:absolute;left:' + hW.toFixed(1) + '%;top:2px;bottom:2px;width:' + vW.toFixed(1) + '%;background:var(--value)"></div>' : '') +
+          (d.def > 0 ? '<div style="position:absolute;left:' + (hW+vW).toFixed(1) + '%;top:2px;bottom:2px;width:' + dW.toFixed(1) + '%;background:rgba(225,6,0,0.4);border:1px solid var(--accent)"></div>' : '') +
+        '</div><div class="num"><strong>' + d.live + '/' + d.max + '</strong> <span class="badge ' + (d.def ? 'b-red' : 'b-green') + '">' + (d.def ? '-'+d.def : '0') + '</span></div></div>';
+    }).join('');
+  }
+
+  function renderHeatmapAndCosts() {
+    el('heatmapTableBody').innerHTML = heatmapData.map(function(r) {
+      return '<tr><td><strong>' + r[0] + '</strong></td>' + r.slice(1).map(function(v) {
+        var st = v === 0 ? 'background:var(--surface-2);color:var(--text-dim)' : 'background:rgba(59,130,246,' + Math.min(0.86, Math.max(0.08, v/100*0.85)).toFixed(2) + ');color:' + (v >= 45 ? '#fff' : 'var(--text)');
+        return '<td class="heat-cell" style="' + st + '">' + fmtDec(v,2) + ' %</td>';
+      }).join('') + '</tr>';
+    }).join('');
+
+    var minL = Math.log10(20), maxL = Math.log10(400000);
+    var lp = function(v){ return ((Math.log10(Math.max(20, Math.min(400000, v))) - minL) / (maxL - minL)) * 100; };
+    el('costCompareChart').innerHTML = costCompareData.map(function(d) {
+      return '<div style="padding:7px 0;border-bottom:1px solid var(--border)">' +
+        '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><strong>' + d.name + '</strong><span class="badge ' + (d.hi?'b-red':'b-gray') + '">' + d.r + '</span></div>' +
+        '<div style="display:grid;grid-template-columns:46px 1fr 74px;align-items:center;gap:7px;font-size:11px;margin-bottom:3px"><span style="color:var(--hobby);font-weight:700">Hobby</span><div class="h-bar-track" style="height:9px"><div class="h-bar-fill" style="width:' + lp(d.h).toFixed(1) + '%;background:var(--hobby)"></div></div><span class="num" style="color:var(--hobby);font-weight:700">' + fmtEUR(d.h) + '</span></div>' +
+        '<div style="display:grid;grid-template-columns:46px 1fr 74px;align-items:center;gap:7px;font-size:11px"><span style="color:var(--value);font-weight:700">Value</span><div class="h-bar-track" style="height:9px"><div class="h-bar-fill" style="width:' + lp(d.v).toFixed(1) + '%;background:var(--value)"></div></div><span class="num" style="color:var(--value);font-weight:700">' + fmtEUR(d.v) + '</span></div></div>';
+    }).join('');
+  }
+
+  function renderBenchmarks() {
+    el('benchVolumeChart').innerHTML = benchVolData.map(function(d) {
+      return '<div class="h-bar-row" style="grid-template-columns:215px 1fr 64px"><div style="font-weight:' + (d.hi?700:400) + '">' + d.name + '</div><div class="h-bar-track"><div class="h-bar-fill" style="width:' + (d.val/15.5*100).toFixed(1) + '%;background:' + d.c + '"></div></div><div class="num"><strong>' + d.lbl + '</strong></div></div>';
+    }).join('');
+    el('benchBaseChart').innerHTML = benchBaseData.map(function(d) {
+      return '<div class="h-bar-row" style="grid-template-columns:215px 1fr 56px"><div style="font-weight:' + (d.hi?700:400) + '">' + d.name + '</div><div class="h-bar-track"><div class="h-bar-fill" style="width:' + (d.val/85*100).toFixed(1) + '%;background:' + d.c + '"></div></div><div class="num"><strong>' + d.lbl + '</strong></div></div>';
+    }).join('');
+    el('benchmarkTableBody').innerHTML = benchmarkTableData.map(function(r) {
+      return '<tr class="' + (r[9] ? 'row-accent' : '') + '"><td><strong>' + r[0] + '</strong></td><td class="center">' + r[1] + '</td><td>' + r[2] + '</td><td class="num"><strong>' + r[3] + '</strong></td><td class="num">' + r[4] + '</td><td>' + r[5] + '</td><td class="center">' + r[6] + '</td><td class="center">' + r[7] + '</td><td class="num">' + r[8] + '</td></tr>';
+    }).join('');
+  }
+
+  function updateSim() {
+    var hb = parseInt(el('simHB').value, 10) || 0;
+    var vb = parseInt(el('simVB').value, 10) || 0;
+    var ph = parseFloat(el('simPriceHB').value) || 0;
+    var pv = parseFloat(el('simPriceVB').value) || 0;
+    el('simHBVal').textContent = hb; el('simVBVal').textContent = vb;
+    var budget = hb * ph + vb * pv;
+    var cards = hb * 96 + vb * 40;
+    var pZeroA = Math.exp(-(hb * 0.1303 + vb * 0.001556)) * 100;
+    var expNum = hb * 4.451 + vb * 0.530;
+
+    el('simSummary').innerHTML =
+      '<div class="sim-kpi"><div class="sk-lbl">Budget simulé</div><div class="sk-val">' + fmtEUR(budget) + '</div></div>' +
+      '<div class="sim-kpi"><div class="sk-lbl">Cartes ouvertes</div><div class="sk-val">' + fmtInt(cards) + '</div></div>' +
+      '<div class="sim-kpi"><div class="sk-lbl">Numérotées attendues</div><div class="sk-val" style="color:var(--hobby)">' + fmtDec(expNum,1) + '</div></div>' +
+      '<div class="sim-kpi"><div class="sk-lbl">Risque 0 autographe</div><div class="sk-val" style="color:' + (pZeroA > 35 ? 'var(--accent)' : 'var(--green)') + '">' + fmtDec(pZeroA,1) + ' %</div></div>';
+
+    el('simResultsBody').innerHTML = simEvents.map(function(ev) {
+      var lam = hb * ev.hb + vb * ev.vb;
+      var p1 = (1 - Math.exp(-lam)) * 100, p0 = Math.exp(-lam) * 100;
+      return '<tr><td><strong>' + ev.name + '</strong></td>' +
+        '<td class="num">' + (lam > 0 && lam < 0.01 ? fmtDec(lam,4) : fmtDec(lam,2)) + '</td>' +
+        '<td class="num"><strong style="color:' + (p1>=50?'var(--green)':p1>=15?'var(--hobby)':'var(--text-muted)') + '">' + fmtDec(p1,2) + ' %</strong></td>' +
+        '<td class="num" style="color:var(--text-dim)">' + fmtDec(p0,2) + ' %</td>' +
+        '<td class="num"><strong>' + (lam > 0 && budget > 0 ? fmtEUR(budget/lam) : '—') + '</strong></td></tr>';
+    }).join('');
+  }
+
+  ['simHB','simVB','simPriceHB','simPriceVB'].forEach(function(id){ el(id).addEventListener('input', updateSim); });
+  el('simPresets').addEventListener('click', function(e) {
+    var b = e.target.closest('[data-sim]'); if (!b) return;
+    var p = b.getAttribute('data-sim').split(',');
+    el('simHB').value = p[0]; el('simVB').value = p[1]; el('simPriceHB').value = p[2]; el('simPriceVB').value = p[3];
+    updateSim();
+  });
+
+  // Tabs & theme
+  document.querySelectorAll('.tab-bar').forEach(function(bar) {
+    var grp = bar.getAttribute('data-tabgroup');
+    bar.addEventListener('click', function(e) {
+      var btn = e.target.closest('.tab-btn'); if (!btn) return;
+      bar.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-pane[data-tabgroup="' + grp + '"]').forEach(function(p) {
+        p.classList.toggle('active', p.id === btn.getAttribute('data-tab'));
+      });
+    });
+  });
+
+  el('themeToggle').addEventListener('click', function() {
+    var html = document.documentElement;
+    var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    this.textContent = next === 'dark' ? 'Clair' : 'Sombre';
+  });
+
+  // --- 7. SAFE INITIALIZATION ---
+  var steps = [
+    function(){ fillTable('formatCompareBody', formatCompareData); },
+    function(){ fillTable('anchorTableBody', anchorData, ['','center','center','center mono','num','num','']); },
+    function(){ fillTable('baseSubsetsBody', baseSubsetsData, ['','center','center','','center mono','center mono','num','num','num']); },
+    function(){ fillTable('baseOddsBody', baseOddsData, ['','center mono','center mono','center mono','center mono','','num']); },
+    function(){ fillTable('baseLaddersBody', baseLaddersData, ['','','center','num','']); },
+    function(){ fillTable('baseUnnumBody', baseUnnumData, ['','','center mono','center mono','center','num','']); },
+    function(){ fillTable('insertListBody', insertListData, ['','center mono','center mono','num','num','']); },
+    function(){ fillTable('insertOddsBody', insertOddsData, ['','mono','mono']); },
+    function(){ fillTable('autosTableBody', autosTableData, ['','','center mono','center mono','num','num','num','']); },
+    function(){ fillTable('relicsTableBody', relicsTableData, ['','','center mono','center mono','num','num','']); },
+    function(){ fillTable('oneOfOneTableBody', oneOfOneTableData, ['','','num','num','num','num','num']); },
+    function(){ renderDonut('prodDonutSvg', 'prodDonutLegend', prodDonutData, '11,68 M', 'cartes totales'); },
+    renderAsymmetry,
+    renderPyramid,
+    renderGallery,
+    renderChecklist,
+    function(){ renderDonut('brandDonutSvg', 'brandDonutLegend', brandNumberedData, '287 735', 'numérotées'); },
+    renderHiddenHits,
+    renderGrail,
+    renderHitsAndOneOfOnes,
+    renderHeatmapAndCosts,
+    renderBenchmarks,
+    updateSim
+  ];
+  steps.forEach(function(fn) {
+    try { fn(); } catch (err) {
+      var box = el('jsErrorBox');
+      if (box) { box.style.display = 'block'; box.textContent += ' [Erreur module : ' + err.message + ']'; }
+    }
+  });
+});
+</script>
+</body>
+</html>
